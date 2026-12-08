@@ -13,7 +13,7 @@ mdc: true
 
 **ANAIS 2026 · Opening lecture · Sushant Gautam**
 
-[Open the slides on your device](https://sushantgautam.github.io/ml-foundations/)
+[Open the slides on your device](https://ml-foundations.sushant.no/)
 
 <!--
 00:00–02:00 (2 min). Welcome. Say: no calculus mastery assumed; those who know ML should try explaining why things work. Students may follow on their own devices. Ask for a show of hands: new to ML, used ML libraries, trained models from scratch.
