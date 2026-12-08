@@ -1,7 +1,8 @@
 <script setup>
 import { ref, computed, onMounted, onBeforeUnmount, watch } from 'vue'
 import JXG from 'jsxgraph'
-import 'jsxgraph/distrib/jsxgraph.css'
+// JSXGraph 1.12.2 exports only its JS entry; load the packaged CSS by relative path.
+import '../node_modules/jsxgraph/distrib/jsxgraph.css'
 
 const props = defineProps({ kind: { type: String, required: true } })
 const host = ref(null)
