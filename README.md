@@ -4,7 +4,7 @@
 
 Developed for the ANAIS 2026 opening lecture by Sushant Gautam. Designed for a mixed audience of beginners and experienced ML practitioners.
 
-[Open the lecture (once Pages is deployed)](https://sushantgautam.github.io/ml-foundations/)
+[Open the lecture](https://ml-foundations.sushant.no/)
 
 ## Run locally
 
