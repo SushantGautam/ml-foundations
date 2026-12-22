@@ -1,0 +1,24 @@
+:root { --ink:#0f1b3d; --muted:#53627c; --line:#dbe3ef; --soft:#f5f8fd; --blue:#2563eb; --orange:#ea580c; --green:#059669; }
+.slidev-layout { color:var(--ink); padding:30px 48px; font-size:17px; line-height:1.5; background:#fff; }
+.slidev-layout h1 { font-size:32px; line-height:1.2; font-weight:700; letter-spacing:-0.02em; margin:6px 0 16px; }
+.slidev-layout h3 { font-size:18px; font-weight:700; margin:0 0 6px; }
+.slidev-layout p { margin:8px 0; line-height:1.5; }
+.slidev-layout table { font-size:15px; }
+.slidev-layout td, .slidev-layout th { padding:5px 10px; }
+.cols { display:grid; grid-template-columns:1fr 1.05fr; gap:30px; align-items:start; }
+.cols.even { grid-template-columns:1fr 1fr; }
+.cards { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:14px 0; }
+.card { border:1px solid var(--line); background:var(--soft); border-radius:12px; padding:12px 16px; }
+.card p { margin:4px 0; }
+.muted { color:var(--muted); font-size:14px; }
+.big { font-size:21px; }
+.try { border-left:4px solid var(--orange); background:#fff7ed; border-radius:0 8px 8px 0; padding:7px 12px; margin:10px 0; font-size:15px; }
+.try p { margin:0; }
+.takeaway { position:absolute; left:48px; right:48px; bottom:20px; display:flex; justify-content:space-between; align-items:center; gap:20px; border-top:1px solid var(--line); padding-top:9px; font-size:15px; }
+.takeaway b { color:var(--blue); }
+.takeaway em { color:var(--muted); font-style:normal; font-size:13px; white-space:nowrap; }
+.slidev-layout .katex-display { margin:10px 0; }
+/* Slidev leaves the closed "go to slide" list peeking into the slide; hide it until opened. */
+#slidev-goto-dialog.-top-20 { visibility:hidden; }
+.title-slide h1 { font-size:46px; line-height:1.12; white-space:nowrap; }
+.slidev-layout h1 + p { opacity:1; }

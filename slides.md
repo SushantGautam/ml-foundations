@@ -3,27 +3,47 @@ theme: default
 title: From Math to Machine Learning
 info: ANAIS 2026 · Interactive foundations
 colorSchema: light
-transition: none
+transition: fade
+presenter: dev
+browserExporter: dev
 mdc: true
+fonts:
+  sans: Inter
 ---
 
-# From Math to Machine Learning
+<div class="title-slide h-full flex items-center justify-between gap-10">
+<div>
 
-### Learn by predicting, experimenting and explaining.
+<div class="muted">ANAIS 2026 · Opening lecture</div>
 
-**ANAIS 2026 · Opening lecture · Sushant Gautam**
+# From Math to <br/>Machine Learning
 
-[Open the slides on your device](https://ml-foundations.sushant.no/)
+<p class="big">What actually happens inside<br/>the models you use?</p>
+
+<p class="muted mt-8">Sushant Gautam</p>
+
+</div>
+<div class="text-center">
+<img src="/qr.svg" class="w-52 mx-auto" alt="QR code for the lecture" />
+
+[ml-foundations.sushant.no](https://ml-foundations.sushant.no/)
+
+<p class="muted">Follow along. Every experiment runs in your browser.</p>
+</div>
+</div>
 
 <!--
-00:00–02:00 (2 min). Welcome. Say: no calculus mastery assumed; those who know ML should try explaining why things work. Students may follow on their own devices. Ask for a show of hands: new to ML, used ML libraries, trained models from scratch.
+00:00–01:00 (1 min). Welcome. Show of hands: used an ML library? wrote a training loop? derived a loss by hand? Promise: by the end everyone can read a training objective.
 -->
 
 ---
 
-# Can a machine learn a rule?
+# One question to carry through the hour
 
-Imagine a model that predicts a house price from its area.
+<div class="cols even">
+<div>
+
+Flats sold in an imaginary town:
 
 | Area (m²) | Price (arbitrary units) |
 |---:|---:|
@@ -31,443 +51,897 @@ Imagine a model that predicts a house price from its area.
 | 60 | 118 |
 | 80 | 163 |
 
-**Your challenge:** predict the price at 70 m².
+</div>
+<div>
+
+<div class="try">
+
+**Predict:** what should a 70 m² flat cost? Write it down, then compare with your neighbour.
+
+</div>
 
 <v-click>
 
-A hand-written rule might be $y=2x$. A learned rule estimates its parameters from examples.
+Most people say about **140**. To get there you silently chose:
+
+- a **representation** (area),
+- a **rule** (roughly a straight line),
+- a tolerance for **noise**,
+- a belief that the next flat is **like these**.
 
 </v-click>
 
+</div>
+</div>
+
+<div class="takeaway"><span><b>Machine learning</b> makes each of these four choices explicit.</span><em>Next: the plan</em></div>
+
 <!--
-02:00–05:00 (3 min). Give 30 seconds to predict, compare with a neighbor, ask for two different rules. Expected roughly 140. Emphasize many rules fit finite data; assumptions matter. All datasets in this lecture are synthetic.
+01:00–04:00 (3 min). Collect two different answers and ask which rule produced each. Many rules fit three points; assumptions decide. All data today are synthetic.
 -->
 
 ---
 
-# Today's map
+# Five steps, one flat
 
-<div class="grid grid-cols-2 gap-6 mt-10">
-
-<div>
+<div class="cards" style="grid-template-columns:repeat(5,1fr);margin-top:36px">
+<div class="card">
 
 ### 1 · Represent
-Vectors, dot products, matrices
-
-### 2 · Reason
-Probability, uncertainty, evidence
+A flat becomes a vector
 
 </div>
+<div class="card">
 
-<div>
+### 2 · Uncertainty
+Prices are noisy
+
+</div>
+<div class="card">
 
 ### 3 · Learn
-Models, loss, gradient descent
+Fit a rule by minimising loss
+
+</div>
+<div class="card">
 
 ### 4 · Generalize
-Unseen data and nonlinear models
+Predict unseen flats
+
+</div>
+<div class="card">
+
+### 5 · Go nonlinear
+When a line fails
 
 </div>
 </div>
 
-**One question throughout:** what is the machine actually learning?
+$$
+\theta^{*}=\arg\min_{\theta}\;\frac1n\sum_{i=1}^{n}\ell\big(f_\theta(\mathbf{x}_i),\,y_i\big)
+$$
+
+<p class="text-center muted">By the end you should be able to explain every symbol here.</p>
+
+<div class="takeaway"><span>Much of modern AI is a <b>richer f</b> and a <b>different ℓ</b> in this line.</span><em>Next: what is x?</em></div>
 
 <!--
-05:00–06:00 (1 min). Explain that these concepts recur in vision, language and modern AI. Invite experts to consider dimensions and assumptions.
+04:00–05:00 (1 min). Do not explain the equation yet. Point out it returns at the end.
 -->
 
 ---
-layout: two-cols
----
 
-# A vector is a representation
+<Step :n="1" />
 
-A house might be encoded as
+# Data become vectors
+
+<div class="cols">
+<div>
 
 $$
-\mathbf{x}=(70,2)
+\mathbf{x}=\begin{pmatrix}\text{area}\\ \text{rooms}\end{pmatrix}=\begin{pmatrix}70\\2\end{pmatrix}\in\mathbb{R}^2
 $$
 
-70 m² and 2 bedrooms.
+The same idea holds for a $28\times28$ image ($\mathbb{R}^{784}$) or a token embedding (often thousands of dimensions).
 
-A vector can describe a house, pixel, token or embedding.
+<div class="try">
 
-**Try:** move the blue point.
+**Try:** drag the point. What does its length measure?
 
-::right::
+</div>
 
+<p class="muted">Go deeper: in raw units, area dominates distance. That is why we standardise features.</p>
+
+</div>
 <Experiment kind="vector" />
+</div>
+
+<div class="takeaway"><span>A model never sees a flat. It sees <b>numbers you chose</b>.</span><em>Next: combine them</em></div>
 
 <!--
-06:00–09:00 (3 min). Ask what a vector of 784 numbers might describe (28x28 grayscale image). Point out that feature scaling matters; distance in raw units can be misleading. The plot uses generic coordinates, not raw house measurements.
--->
-
----
-layout: two-cols
----
-
-# Dot products: weighted sums
-
-$$
-\mathbf{w}^{\top}\mathbf{x}=\sum_i w_ix_i
-$$
-
-A model combines features with different weights.
-
-For unit vectors, the dot product equals cosine similarity.
-
-**Predict:** when does it become zero or negative?
-
-::right::
-
-<Experiment kind="dot" />
-
-<!--
-09:00–12:00 (3 min). Ask learners to move vectors perpendicular, parallel, opposite. Answers: perpendicular zero, opposing directions negative. For experts: unnormalized dot product also depends on length. A neuron will reuse this operation.
--->
-
----
-layout: two-cols
----
-
-# Matrices transform vectors
-
-$$
-A\mathbf{x}=\mathbf{z}
-$$
-
-Rows of a matrix produce weighted sums.
-
-A collection of vectors can become a data matrix.
-
-**Try:** change the two stretch factors and the shear.
-
-::right::
-
-<Experiment kind="matrix" />
-
-<!--
-12:00–16:00 (4 min). Predict effects before moving sliders. Columns of A are transformed basis vectors. Set one stretch factor to zero and shear to zero: information collapses. Advanced: rank, shape, composition. Explain X has n rows and d columns in the convention used here.
+05:00–08:00 (3 min). Ask what 784 numbers could describe. Stress that representation is a modelling decision. Plot uses generic coordinates.
 -->
 
 ---
 
-# Quick checkpoint · representation
+<Step :n="1" />
 
-If $X$ contains 100 examples, each with 3 features, and $w$ contains 3 weights:
+# A prediction is a dot product
 
-**A.** What is the shape of $X$?
-
-**B.** What is the shape of $Xw$?
-
-<v-click>
-
-$X\in\mathbb{R}^{100\times3}$, $w\in\mathbb{R}^{3}$, predictions $Xw\in\mathbb{R}^{100}$.
-
-</v-click>
-
-<v-click>
-
-Add a bias to every prediction: $\hat{\mathbf{y}}=Xw+b\mathbf{1}$.
-
-</v-click>
-
-<!--
-16:00–18:00 (2 min). Give 30 seconds and ask pairs. Advanced: what changes for k output features? W is d x k. No need to cover determinants or eigenvectors live.
--->
-
----
-layout: two-cols
----
-
-# Probability describes uncertainty
-
-A fair coin has $P(H)=0.5$.
-
-But 10 flips need not produce 5 heads.
+<div class="cols">
+<div>
 
 $$
-\widehat p=\frac{\text{heads}}{n}
+\hat y=\mathbf{w}^{\top}\mathbf{x}+b=\sum_j w_jx_j+b
 $$
 
-**Predict:** which is more variable, 10 or 1000 flips?
-
-::right::
-
-<Experiment kind="coin" />
-
-<!--
-18:00–22:00 (4 min). Run 10 flips repeatedly after reset, then 1000. Explain independent Bernoulli trials and convergence in frequency, not guaranteed monotonic convergence. Expert: standard deviation sqrt(p(1-p)/n).
--->
-
----
-layout: two-cols
----
-
-# Evidence changes belief
-
-Imagine a rare condition affects 1% of a population.
-
-A test detects 90% of cases and gives false positives for 5% of healthy people.
-
-**Vote:** after a positive result, is the chance of the condition 90%, 50%, or around 15%?
-
-::right::
-
-<Experiment kind="bayes" />
-
-<!--
-22:00–26:00 (4 min). Use 10,000 hypothetical people: 100 cases, 90 true positives, 495 false positives. Posterior 90/585 = 15.38%. Change prevalence. This is a hypothetical teaching example, not clinical advice.
--->
-
----
-
-# Bayes in one equation
+Weights say how much each feature counts, and in which direction.
 
 $$
-P(A\mid B)=\frac{P(B\mid A)P(A)}{P(B)}
+\mathbf{w}^{\top}\mathbf{x}=\lVert\mathbf{w}\rVert\,\lVert\mathbf{x}\rVert\cos\theta
 $$
 
-| Term | Intuition |
-|---|---|
-| Prior | What did we believe before seeing evidence? |
-| Likelihood | How compatible is the evidence with a hypothesis? |
-| Posterior | What should we believe after seeing evidence? |
+<div class="try">
 
-**ML connection:** predictions are uncertain; a score is not automatically a calibrated probability.
-
-<!--
-26:00–28:00 (2 min). Ask why a model trained on one population might mislead on another. Explain base-rate shift. Clarify likelihood is P(evidence | hypothesis), not the probability of the hypothesis.
--->
-
----
-
-# What does it mean to learn?
-
-<div class="mt-8 text-2xl">
-
-**Data → Model → Prediction → Loss → Update**
+**Predict:** when is the dot product zero? Negative? Then drag to check.
 
 </div>
 
-A supervised learner receives examples $(x_i,y_i)$.
+</div>
+<Experiment kind="dot" />
+</div>
 
-- **Regression:** predict a number.
-- **Classification:** predict a category or probability.
-- **Unsupervised learning:** find structure without target labels.
-
-**Learning** means choosing parameters using data, not writing every decision rule by hand.
+<div class="takeaway"><span>Dot products measure <b>alignment</b>: the core of neurons and of attention.</span><em>Next: many at once</em></div>
 
 <!--
-28:00–31:00 (3 min). Ask: spam filtering? price prediction? grouping similar images? Mention self-supervised learning uses targets derived from data; reinforcement learning uses reward feedback. Keep those as a bridge to later lectures.
+08:00–11:00 (3 min). Perpendicular: zero. Opposing: negative. Unnormalised dot product also grows with length; cosine removes that.
 -->
 
 ---
-layout: two-cols
+
+<Step :n="1" />
+
+# A matrix does many at once
+
+<div class="cols">
+<div>
+
+Stack $n$ flats as rows of $X\in\mathbb{R}^{n\times d}$:
+
+$$
+\hat{\mathbf{y}}=X\mathbf{w}+b\mathbf{1}
+$$
+
+A matrix also **transforms space**: $\mathbf{z}=A\mathbf{x}$.
+
+<div class="try">
+
+**Try:** set y stretch and shear to 0. What information is lost?
+
+</div>
+
+<p class="muted">Go deeper: that collapse is a drop in rank.</p>
+
+</div>
+<Experiment kind="matrix" />
+</div>
+
+<div class="takeaway"><span>A layer of a network is <b>a matrix applied to vectors</b>.</span><em>Next: check shapes</em></div>
+
+<!--
+11:00–14:00 (3 min). Predict before moving sliders. Columns of A are the images of the basis vectors.
+-->
+
 ---
 
-# Train a model yourself
+<Step :n="1" />
+
+# Checkpoint: follow the shapes
+
+<p class="big">100 flats, 3 features each.</p>
+
+<div class="cards">
+<div class="card">
+
+### A
+What is the shape of $X$?
+
+<v-click at="1">
+
+$100\times3$
+
+</v-click>
+</div>
+<div class="card">
+
+### B
+What is the shape of $X\mathbf{w}$?
+
+<v-click at="2">
+
+$100$: one prediction per flat
+
+</v-click>
+</div>
+<div class="card">
+
+### C
+Predict price **and** rent. Shape of $W$?
+
+<v-click at="3">
+
+$3\times2$, so $XW$ is $100\times2$
+
+</v-click>
+</div>
+</div>
+
+<div class="takeaway"><span>If the shapes are right, you are <b>halfway to the code</b>.</span><em>Next: why predictions miss</em></div>
+
+<!--
+14:00–15:00 (1 min). Pairs, 20 seconds. Then reveal one at a time.
+-->
+
+---
+
+<Step :n="2" />
+
+# Real prices are noisy
+
+<div class="cols">
+<div>
+
+Two identical-looking flats sell for different prices. We model
+
+$$
+Y=f(x)+\varepsilon,\qquad \varepsilon\sim\mathcal{N}(0,\sigma^2)
+$$
+
+$Y$ is a **random variable**. For each $x$ there is a **distribution** of prices, $p(y\mid x)$.
+
+<div class="try">
+
+**Try:** raise σ. Can any line now pass through every point? Should it?
+
+</div>
+
+</div>
+<Experiment kind="noise" />
+</div>
+
+<div class="takeaway"><span>The goal is the <b>pattern</b>, not the noise around it.</span><em>Next: summarising randomness</em></div>
+
+<!--
+15:00–18:00 (3 min). Even the true rule has error about sigma squared: irreducible noise. Remember this for overfitting.
+-->
+
+---
+
+<Step :n="2" />
+
+# Averages settle as data grow
+
+<div class="cols">
+<div>
+
+$$
+\mathbb{E}[X]=\sum_x x\,P(x)
+$$
+
+$$
+\mathrm{Var}(X)=\mathbb{E}\big[(X-\mathbb{E}[X])^2\big]
+$$
+
+The sample average estimates the expectation. For a coin, its standard deviation is $\sqrt{p(1-p)/n}$.
+
+<div class="try">
+
+**Predict:** which varies more, 10 flips or 1000?
+
+</div>
+
+</div>
+<Experiment kind="coin" />
+</div>
+
+<div class="takeaway"><span>A training loss is a <b>sample average</b> standing in for an expectation.</span><em>Next: using information</em></div>
+
+<!--
+18:00–21:00 (3 min). Run 10 flips several times with reset, then 1000. Convergence is not monotonic. Ten times more data gives about three times less spread.
+-->
+
+---
+
+<Step :n="2" />
+
+# Conditioning: zoom into a subgroup
+
+10,000 people. A condition affects 1%. A test catches 90% of cases and wrongly flags 5% of healthy people.
+
+| | Test + | Test − | Total |
+|---|---:|---:|---:|
+| Has condition | 90 | 10 | 100 |
+| Healthy | 495 | 9,405 | 9,900 |
+| Total | 585 | 9,415 | 10,000 |
+
+$$
+P(A\mid B)=\frac{P(A,B)}{P(B)}\qquad P(+\mid\text{condition})=\frac{90}{100}
+$$
+
+<div class="try">
+
+**Vote:** you test positive. Is your chance of having the condition about 90%, 50% or 15%?
+
+</div>
+
+<div class="takeaway"><span><i>P(A | B)</i> and <i>P(B | A)</i> are <b>different questions</b>.</span><em>Next: flip the condition</em></div>
+
+<!--
+21:00–23:00 (2 min). Take the vote before the next slide. Hypothetical example, not clinical advice.
+-->
+
+---
+
+<Step :n="2" />
+
+# Bayes: evidence updates belief
+
+<div class="cols">
+<div>
+
+$$
+\underbrace{P(A\mid B)}_{\text{posterior}}=\frac{\overbrace{P(B\mid A)}^{\text{likelihood}}\;\overbrace{P(A)}^{\text{prior}}}{P(B)}
+$$
+
+<v-click>
+
+$$
+P(\text{condition}\mid +)=\frac{90}{585}\approx 15\%
+$$
+
+</v-click>
+
+<div class="try">
+
+**Try:** move prevalence. Same test, very different answer.
+
+</div>
+
+<p class="muted">ML link: a classifier trained where a class is common can mislead where it is rare.</p>
+
+</div>
+<Experiment kind="bayes" />
+</div>
+
+<div class="takeaway"><span>The <b>base rate</b> matters as much as the evidence.</span><em>Next: probability gives us loss</em></div>
+
+<!--
+23:00–27:00 (4 min). Read off the table: 90 of 585 positives. Likelihood is P(evidence given hypothesis), not the reverse.
+-->
+
+---
+
+<Step :n="2" />
+
+# Where loss functions come from
+
+Choose parameters that make the observed data **most probable**:
+
+$$
+\max_\theta \prod_{i=1}^{n}p_\theta(y_i\mid\mathbf{x}_i)\;\;\Longleftrightarrow\;\;\min_\theta \sum_{i=1}^{n}-\log p_\theta(y_i\mid\mathbf{x}_i)
+$$
+
+<div class="cards" style="grid-template-columns:1fr 1fr">
+<div class="card">
+
+### Gaussian noise → squared error
+$-\log p=\dfrac{(y-\hat y)^2}{2\sigma^2}+\text{const}$
+
+<p class="muted">Predicting a price</p>
+
+</div>
+<div class="card">
+
+### Yes/no outcome → cross-entropy
+$-\log p=-y\log\hat p-(1-y)\log(1-\hat p)$
+
+<p class="muted">Will it sell this month?</p>
+
+</div>
+</div>
+
+<div class="takeaway"><span>A loss is an <b>assumption about noise</b>, written as a penalty.</span><em>Next: minimise it</em></div>
+
+<!--
+27:00–29:00 (2 min). This is the bridge of the lecture. Assumes independent examples; the log turns the product into a sum. Fixed sigma. Language models minimise cross-entropy over the next token.
+-->
+
+---
+
+<Step :n="3" />
+
+# Learning is optimisation
+
+<div class="cards" style="margin-top:24px">
+<div class="card">
+
+### Model
+$\hat y=f_\theta(\mathbf{x})$
+
+<p class="muted">Which rules are allowed? Here θ = (w, b).</p>
+
+</div>
+<div class="card">
+
+### Loss
+$\ell(\hat y,y)$
+
+<p class="muted">How bad is one mistake?</p>
+
+</div>
+<div class="card">
+
+### Optimiser
+$\theta\leftarrow\theta-\eta\nabla L$
+
+<p class="muted">How do we find better θ?</p>
+
+</div>
+</div>
+
+$$
+L(\theta)=\frac1n\sum_{i=1}^{n}\ell\big(f_\theta(\mathbf{x}_i),y_i\big)
+$$
+
+**Regression** predicts a number. **Classification** predicts a category. **Self-supervised** learning takes its targets from the data itself.
+
+<div class="takeaway"><span>Training = <b>searching θ</b> to make L small.</span><em>Next: be the optimiser</em></div>
+
+<!--
+29:00–31:00 (2 min). Map spam filtering and price prediction onto the three cards. Reinforcement learning uses reward feedback and comes later in the school.
+-->
+
+---
+
+<Step :n="3" />
+
+# You are the optimiser
+
+<div class="cols">
+<div>
 
 $$
 \hat y=wx+b
 $$
 
-**Challenge:** adjust weight and bias to fit the blue points.
+$x$: area in units of 10 m². $y$: price in units of 10.
 
-Which line is best? How can we measure it without looking?
+$$
+L(w,b)=\frac1n\sum_i (y_i-wx_i-b)^2
+$$
 
-::right::
+<div class="try">
 
+**Challenge:** get the MSE below 0.1. What price do you now give a 70 m² flat?
+
+</div>
+
+<p class="muted">Squares stop positive and negative errors cancelling, and punish large misses more.</p>
+
+</div>
 <Experiment kind="regression" />
+</div>
+
+<div class="takeaway"><span>Best fit is about <b>w ≈ 2.04, b ≈ −0.12</b>, so 70 m² ≈ 141.</span><em>Next: stop guessing</em></div>
 
 <!--
-31:00–36:00 (5 min). Students adjust slope and intercept. Ask whether two people agree on the best fit. Reveal loss as an objective; data are standardized synthetic values. Advanced: derive least squares solution or discuss convexity. Orange segments are residuals.
+31:00–35:00 (4 min). Let people adjust before showing the takeaway numbers aloud. Closes the opening challenge. Go deeper: normal equations solve this exactly; why iterate? Because most models have no closed form.
 -->
 
 ---
 
-# Loss turns learning into optimization
+<Step :n="3" />
 
-A residual is $e_i=y_i-\hat y_i$.
+# The gradient says which way
+
+For one example, with $\hat y=wx+b$ and $\ell=(\hat y-y)^2$, the chain rule gives
 
 $$
-L(w,b)=\frac1n\sum_{i=1}^{n}(y_i-wx_i-b)^2
+\frac{\partial\ell}{\partial w}=2(\hat y-y)\,x\qquad\frac{\partial\ell}{\partial b}=2(\hat y-y)
 $$
 
-Mean squared error is one choice of objective.
+<div class="cards">
+<div class="card">
 
-**Why square errors?** They cannot cancel, and larger errors receive more weight.
+### Error
+Bigger miss, bigger push
+
+</div>
+<div class="card">
+
+### Sign
+Tells whether to raise or lower
+
+</div>
+<div class="card">
+
+### Input
+A weight moves only if its feature is active
+
+</div>
+</div>
+
+<div class="try">
+
+**Think:** if $x=0$, what can this example teach us about $w$?
+
+</div>
 
 <v-click>
 
-Different objectives yield different behavior. Absolute error penalizes large residuals less aggressively.
+Nothing: its slope gradient is zero. The bias can still change.
 
 </v-click>
 
+<div class="takeaway"><span>The gradient ∇L points <b>uphill</b>, so we step the other way.</span><em>Next: take the steps</em></div>
+
 <!--
-36:00–39:00 (3 min). Compare residual sets [2,-2] and [0,0]. Both have mean residual zero; MSE 4 vs 0. Experts: MSE corresponds to Gaussian noise assumptions in a standard regression setting.
+35:00–37:00 (2 min). Backpropagation is this chain rule organised efficiently; Anirban covers it in detail.
 -->
 
 ---
-layout: two-cols
----
+
+<Step :n="3" />
 
 # Gradient descent
 
+<div class="cols">
+<div>
+
 $$
-w_{t+1}=w_t-\eta\nabla L(w_t)
+\theta_{t+1}=\theta_t-\eta\,\nabla L(\theta_t)
 $$
 
-The gradient points toward steepest local increase.
+A simplified slope-only loss, $L(w)=(w-2)^2$: the best slope is again near 2.
 
-We move in the opposite direction.
+<div class="try">
 
-**Try:** step along the curve with different learning rates.
+**Predict, then try:** η = 0.05, 0.5, 0.9 and 1.1.
 
-::right::
+</div>
 
+<v-click>
+
+Slow, one jump, oscillating, diverging. These thresholds belong to this curve only.
+
+</v-click>
+
+</div>
 <Experiment kind="gradient" />
+</div>
+
+<div class="takeaway"><span>The <b>learning rate</b> can matter as much as the direction.</span><em>Next: when data are huge</em></div>
 
 <!--
-39:00–44:00 (5 min). Use loss (w-2)^2. Ask which direction the point should move from -2. Small eta slow, eta=0.5 reaches optimum in one step, eta=0.9 oscillates with shrinking amplitude, eta>1 diverges for this particular quadratic. Not universal thresholds. Connect to multidimensional w and backprop later.
+37:00–41:00 (4 min). Ask which way the point moves from -2. Toy curve, not the exact MSE of the flats.
 -->
 
 ---
 
-# Where does the gradient come from?
+<Step :n="3" />
 
-For one prediction $\hat y=wx+b$ and squared error:
+# Stochastic gradient descent
+
+With millions of examples, one exact gradient is expensive. Use a random **mini-batch** $B$:
 
 $$
-\frac{\partial L}{\partial w}=2(\hat y-y)x
-\qquad
-\frac{\partial L}{\partial b}=2(\hat y-y)
+\nabla L(\theta)\approx\frac1{|B|}\sum_{i\in B}\nabla\ell_i(\theta)
 $$
 
-The signs tell us how changing each parameter affects loss locally.
+<div class="cards">
+<div class="card">
 
-<v-click>
+### Sample
+Draw a batch, for example 32 to 1024 examples
 
-**Think:** if $x=0$, can this single example tell us anything about the slope $w$?
+</div>
+<div class="card">
 
-</v-click>
+### Step
+Predict, compute loss, take the gradient, update
 
-<v-click>
+</div>
+<div class="card">
 
-No: its slope gradient is zero, although the bias can still change.
+### Repeat
+One pass over all data is an **epoch**
 
-</v-click>
+</div>
+</div>
+
+It is the coin again: a batch average is a noisy but unbiased estimate, and its spread shrinks like $1/\sqrt{|B|}$.
+
+<div class="takeaway"><span>This loop, with refinements, <b>trains today's large models</b>.</span><em>Next: is low loss enough?</em></div>
 
 <!--
-44:00–46:00 (2 min). Optional derivative explanation: chain rule. Experts: minibatch gradients are estimates; mention stochastic gradient descent. This is for one sample, average over the batch for MSE.
+41:00–44:00 (3 min). Assumes uniform sampling. Momentum, Adam and initialisation are refinements; leave details to later sessions.
 -->
 
 ---
-layout: two-cols
----
+
+<Step :n="4" />
 
 # The real test is unseen data
 
-A model can memorize its training examples.
+<div class="cols">
+<div>
 
-**Challenge:** compare a simple line with a high-degree polynomial.
-
-Which one has the lower training error? Which predicts new examples better?
-
-::right::
-
-<Experiment kind="generalization" />
-
-<!--
-46:00–50:00 (4 min). Switch models and compare train/test MSE. Blue training points, orange held-out points. The demo uses constructed examples, not a general proof. Explain held-out test data, validation for choosing complexity and test data for final evaluation. Ask experts about leakage.
--->
-
----
-layout: two-cols
----
-
-# When a linear model fails
-
-A linear classifier predicts based on
+We minimise the **training** loss, but we care about
 
 $$
-w_1x_1+w_2x_2+b>0.
+R(\theta)=\mathbb{E}_{(\mathbf{x},y)}\big[\ell(f_\theta(\mathbf{x}),y)\big]
 $$
 
-Try separating the two colors using a straight line.
+<div class="try">
 
-**Can you get 100% accuracy?**
+**Predict:** line or degree-4 polynomial. Which wins on training data? Which on new data?
 
-::right::
-
-<Experiment kind="xor" />
-
-<!--
-50:00–54:00 (4 min). Give participants a minute to try. XOR arrangement cannot be linearly separated; best possible accuracy is 75%. Show how adding feature x1*x2 separates classes by sign. Connect this to learned nonlinear representations, not just larger matrices.
--->
-
----
-
-# Bridge to deep learning
-
-A neuron combines what we already know:
-
-$$
-h=\sigma(Wx+b)
-$$
-
-Stack layers to learn useful representations.
-
-<div class="mt-6 grid grid-cols-3 gap-3 text-center">
-<div class="p-4 border rounded">Input<br/>$x$</div>
-<div class="p-4 border rounded">Hidden features<br/>$h$</div>
-<div class="p-4 border rounded">Prediction<br/>$\hat y$</div>
 </div>
 
-Without nonlinear activations, stacked affine layers remain affine.
+<p class="muted">The polynomial passes through all five training points. It has fitted the noise.</p>
 
-**Next:** Anirban Ray — Deep Learning and Computer Vision.
+</div>
+<Experiment kind="generalization" />
+</div>
+
+<div class="takeaway"><span>Zero training error can mean <b>memorised</b>, not learned.</span><em>Next: how to tell</em></div>
 
 <!--
-54:00–57:00 (3 min). Ask why nonlinearity matters. Explain training still minimizes an objective, now with many parameters and chain rule. Avoid duplicating the next lecturer's architectures and backprop content.
+44:00–47:00 (3 min). Constructed example, not a general proof. Go deeper: very large networks can interpolate and still generalise; simple capacity counting is not the whole story.
+-->
+
+---
+
+<Step :n="4" />
+
+# Keep yourself honest
+
+<div class="cards" style="margin-top:28px">
+<div class="card">
+
+### Train
+Fit the parameters θ
+
+</div>
+<div class="card">
+
+### Validation
+Choose degree, η, architecture
+
+</div>
+<div class="card">
+
+### Test
+Report once, at the end
+
+</div>
+</div>
+
+**When it overfits:** get more data, simplify the model, regularise, or stop early.
+
+$$
+L(\theta)+\lambda\lVert\theta\rVert^2
+$$
+
+<div class="try">
+
+**Spot the leak:** you standardise features using all the data, then split. What went wrong?
+
+</div>
+
+<v-click>
+
+The test set influenced training. Compute the statistics on training data only.
+
+</v-click>
+
+<div class="takeaway"><span>A test score is only meaningful if the test set was <b>never used to decide</b>.</span><em>Next: beyond lines</em></div>
+
+<!--
+47:00–49:00 (2 min). Also mention distribution shift, linking back to base rates.
+-->
+
+---
+
+<Step :n="5" />
+
+# From a score to a probability
+
+<div class="cols">
+<div>
+
+Will a flat sell this month? Squash the linear score into $(0,1)$:
+
+$$
+\hat p=\sigma(\mathbf{w}^{\top}\mathbf{x}+b),\quad\sigma(z)=\frac1{1+e^{-z}}
+$$
+
+Train with cross-entropy, by gradient descent.
+
+<div class="try">
+
+**Try:** find the lowest loss. Then make the weight large. What happens to the confident mistakes?
+
+</div>
+
+</div>
+<Experiment kind="sigmoid" />
+</div>
+
+<div class="takeaway"><span>Logistic regression = <b>dot product + sigmoid + cross-entropy</b>.</span><em>Next: its limit</em></div>
+
+<!--
+49:00–52:00 (3 min). Confident wrong answers cost a lot. A sigmoid output is not automatically well calibrated. Its decision boundary is still linear.
+-->
+
+---
+
+<Step :n="5" />
+
+# A single line cannot solve XOR
+
+<div class="cols">
+<div>
+
+Positive when both inputs have the **same sign**.
+
+A linear classifier only asks
+
+$$
+w_1x_1+w_2x_2+b>0
+$$
+
+<div class="try">
+
+**Challenge:** reach 100% accuracy.
+
+</div>
+
+<v-click>
+
+Impossible: the best is 75%. We need a better **representation**.
+
+</v-click>
+
+</div>
+<Experiment kind="xor" />
+</div>
+
+<div class="takeaway"><span>More training cannot fix a model that <b>cannot express</b> the answer.</span><em>Next: learn the features</em></div>
+
+<!--
+52:00–54:00 (2 min). Ask for a hand-made feature. x1*x2 works. Could the model find a feature by itself?
+-->
+
+---
+
+<Step :n="5" />
+
+# A hidden layer bends the space
+
+<div class="cols">
+<div>
+
+$$
+\mathbf{h}=\mathrm{ReLU}(W\mathbf{x}),\quad W=\begin{pmatrix}1&1\\-1&-1\end{pmatrix}
+$$
+
+$$
+\hat y=h_1+h_2-1,\qquad\mathrm{ReLU}(z)=\max(0,z)
+$$
+
+<div class="try">
+
+**Try:** switch to hidden space. Why is one line now enough?
+
+</div>
+
+This is a **multilayer perceptron (MLP)**. Here I chose $W$ by hand. Training **learns** it by gradient descent.
+
+</div>
+<Experiment kind="mlp" />
+</div>
+
+<div class="takeaway"><span>Layers learn a representation in which the problem becomes <b>easy</b>.</span><em>Next: put it together</em></div>
+
+<!--
+54:00–57:00 (3 min). Check (1,1): h=(2,0), y=1. Check (1,-1): h=(0,0), y=-1. Without the nonlinearity, stacked layers collapse to one linear map.
+-->
+
+---
+
+# The whole hour in one line
+
+$$
+\theta^{*}=\arg\min_{\theta}\;\frac1n\sum_{i=1}^{n}\ell\big(f_\theta(\mathbf{x}_i),\,y_i\big)
+$$
+
+| Symbol | Meaning | Where we met it |
+|---|---|---|
+| $\mathbf{x}_i$ | Data as vectors | Represent |
+| $\ell$ | Negative log-probability | Uncertainty |
+| $\arg\min_\theta$ | Gradient descent | Learn |
+| $\frac1n\sum$ | Stand-in for unseen data | Generalize |
+| $f_\theta$ | Line, logistic model or MLP | Go nonlinear |
+
+<div class="takeaway"><span><b>Next talk:</b> Anirban Ray on deep learning and computer vision: backpropagation, deeper networks, CNNs.</span><em>One last check</em></div>
+
+<!--
+57:00–58:00 (1 min). Walk the table top to bottom.
 -->
 
 ---
 
 # Exit ticket
 
-Explain to a partner in one sentence each:
+<p class="big">Explain to your neighbour, one sentence each:</p>
 
-1. What do weights represent?
-2. Why do we need a loss function?
-3. Why is lower training error not enough?
+<div class="cards">
+<div class="card">
 
-<v-click>
+### 1
+Why is squared error a reasonable loss?
 
-**Representation → Prediction → Loss → Optimization → Generalization**
+<v-click at="1">
+
+It is the negative log-likelihood under Gaussian noise.
 
 </v-click>
+</div>
+<div class="card">
 
-[Slides and source](https://github.com/SushantGautam/ml-foundations)
+### 2
+Why is low training loss not enough?
+
+<v-click at="2">
+
+We care about unseen data, and noise can be memorised.
+
+</v-click>
+</div>
+<div class="card">
+
+### 3
+Why do networks need nonlinearities?
+
+<v-click at="3">
+
+Otherwise all layers collapse into one linear map.
+
+</v-click>
+</div>
+</div>
+
+<p class="text-center big mt-8">Questions?</p>
+
+<div class="takeaway"><span>Slides: <a href="https://ml-foundations.sushant.no/">ml-foundations.sushant.no</a></span><em>Thank you</em></div>
 
 <!--
-57:00–60:00 (3 min). Invite one beginner and one experienced participant to explain. Answers: learned coefficients/features, quantify objective, unseen performance is the goal. Take a final question and hand off.
+58:00–60:00 (2 min). Invite one beginner and one experienced participant.
 -->
 
 ---
-layout: default
----
 
-# Optional · continue exploring
+# Go further
 
-- [3Blue1Brown: Essence of Linear Algebra](https://www.3blue1brown.com/topics/linear-algebra)
-- [Seeing Theory: probability and statistics](https://seeing-theory.brown.edu/)
-- [Google Machine Learning Crash Course](https://developers.google.com/machine-learning/crash-course)
-- [R2D3: A Visual Introduction to ML](https://r2d3.us/visual-intro-to-machine-learning-part-1/)
-- [Mathematics for Machine Learning](https://mml-book.github.io/)
-
-**Pre-reading or post-lecture revision.** No additional material required to start.
+| Topic | Resource |
+|---|---|
+| Linear algebra | [3Blue1Brown: Essence of Linear Algebra](https://www.3blue1brown.com/topics/linear-algebra) |
+| Probability | [Seeing Theory](https://seeing-theory.brown.edu/) |
+| ML fundamentals | [Google Machine Learning Crash Course](https://developers.google.com/machine-learning/crash-course) |
+| Visual intuition | [R2D3: A Visual Introduction to ML](https://r2d3.us/visual-intro-to-machine-learning-part-1/) |
+| The mathematics, in full | [Mathematics for Machine Learning](https://mml-book.github.io/) |
 
 <!--
-Untimed reference slide. Assign selectively for learners who want more depth.
+Untimed reference slide. Also usable as pre-reading.
 -->

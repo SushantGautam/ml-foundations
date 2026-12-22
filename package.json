@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "slidev --open",
-    "build": "slidev build --base /"
+    "build": "slidev build --base / --without-notes"
   },
   "dependencies": {
     "@slidev/cli": "52.11.0",

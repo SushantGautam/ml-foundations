@@ -8,7 +8,10 @@ const props = defineProps({ kind: { type: String, required: true } })
 const host = ref(null)
 let board
 const a = ref(1), b = ref(0), c = ref(1)
-const slope = ref(0.6), intercept = ref(1)
+const slope = ref(1.2), intercept = ref(2)
+const sigma = ref(1)
+const logitW = ref(0.5), logitB = ref(0)
+const hidden = ref(false), threshold = ref(1)
 const p = ref(1), sensitivity = ref(90), falsePositive = ref(5)
 const heads = ref(0), tosses = ref(0)
 const eta = ref(0.2), w = ref(-2), steps = ref(0)
@@ -17,7 +20,23 @@ const angle = ref(20), offset = ref(0)
 const vectorText = ref('')
 const train = [[-3,-2.8],[-1.5,-0.8],[0,0.7],[1.5,1.1],[3,3.8]]
 const test = [[-2.6,-2.6],[-0.8,-0.8],[0.8,0.8],[2.5,2.5]]
-const regression = [[0,0.4],[1,1.8],[2,3.1],[3,4.0],[4,5.8],[5,7.0]]
+// Flats: x = area / 10 m², y = price / 10. Matches the table in the opening challenge.
+const regression = [[3,6.1],[4,8.2],[5,9.8],[6,11.8],[7,14.3],[8,16.3]]
+const binary = [[-3,0],[-2,0],[-1,0],[-0.5,1],[0.5,0],[1,1],[2,1],[3,1]]
+const gauss = () => Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(2*Math.PI*Math.random())
+const xs = Array.from({length:30},(_,i)=>3+i*6/29)
+const zs = ref(xs.map(gauss))
+const noiseMse = computed(()=>sigma.value**2*zs.value.reduce((s,z)=>s+z*z,0)/zs.value.length)
+function resample() { zs.value = xs.map(gauss) }
+const prob = x => 1/(1+Math.exp(-(logitW.value*x+logitB.value)))
+// log(1 + e^z) form stays finite for large |z|
+const softplus = z => Math.max(z,0)+Math.log1p(Math.exp(-Math.abs(z)))
+const crossEntropy = computed(()=>binary.reduce((s,[x,y])=>{
+  const z = logitW.value*x+logitB.value
+  return s+softplus(y?-z:z)
+},0)/binary.length)
+const relu = v => Math.max(v,0)
+const mlpScore = computed(()=>xor.filter(([x,y,label])=>Number(relu(x+y)+relu(-x-y)>threshold.value)===label).length)
 const xor = [[-1,-1,1],[-1,1,0],[1,-1,0],[1,1,1]]
 const meanError = (data, f) => data.reduce((s,[x,y])=>s+(y-f(x))**2,0)/data.length
 const mse = computed(()=>meanError(regression,x=>slope.value*x+intercept.value))
@@ -47,7 +66,7 @@ const fit = x => complex.value ? polynomial(x) : meanY+fitSlope*(x-meanX)
 const score = computed(()=>xor.filter(([x,y,label])=>Number(Math.cos(angle.value*Math.PI/180)*x+Math.sin(angle.value*Math.PI/180)*y+offset.value>0)===label).length)
 const blue = '#2563eb', orange = '#ea580c', green = '#059669'
 const fixed = {fixed:true,highlight:false,withLabel:false}
-const plotKinds = ['vector','dot','matrix','regression','gradient','generalization','xor']
+const plotKinds = ['vector','dot','matrix','regression','gradient','generalization','xor','noise','sigmoid','mlp']
 function point(x,y,color=blue,extra={}) {
   return board.create('point',[x,y],{...fixed,size:4,strokeColor:color,fillColor:color,...extra})
 }
@@ -64,11 +83,11 @@ onMounted(()=>{
   if(!plotKinds.includes(props.kind)) return
   const bounds = {
     vector:[-4,4,4,-4],dot:[-4,4,4,-4],matrix:[-4,4,4,-4],
-    regression:[-1,8,6,-1],gradient:[-5,20,7,-2],generalization:[-4,5,4,-5],xor:[-3,3,3,-3]
+    noise:[1.5,22,10,0],sigmoid:[-4,1.3,4,-0.25],mlp:[-2.2,3,3.2,-2.2],regression:[-0.8,20,10,-2],gradient:[-5,20,7,-2],generalization:[-4,5,4,-5],xor:[-3,3,3,-3]
   }
   board = JXG.JSXGraph.initBoard(host.value,{
     boundingbox:bounds[props.kind],axis:true,showCopyright:false,showNavigation:false,
-    pan:{enabled:false},zoom:{enabled:false},keepaspectratio:['vector','dot','matrix','xor'].includes(props.kind)
+    pan:{enabled:false},zoom:{enabled:false},keepaspectratio:['vector','dot','matrix','xor','mlp'].includes(props.kind)
   })
   board.suspendUpdate()
   if(props.kind==='vector'||props.kind==='dot'){
@@ -101,7 +120,27 @@ onMounted(()=>{
       const predicted=point(x,()=>slope.value*x+intercept.value,orange,{visible:false})
       segment(observed,predicted,orange,{dash:2})
     })
-    graph(x=>slope.value*x+intercept.value,-1,6)
+    graph(x=>slope.value*x+intercept.value,-1,10)
+  }
+  if(props.kind==='noise'){
+    graph(x=>2*x,1.5,10)
+    xs.forEach((x,i)=>point(x,()=>2*x+sigma.value*zs.value[i],blue,{size:3}))
+  }
+  if(props.kind==='sigmoid'){
+    binary.forEach(([x,y])=>point(x,y,y?blue:orange,{size:5}))
+    graph(prob,-4,4)
+  }
+  if(props.kind==='mlp'){
+    xor.forEach(([x,y,label])=>point(
+      ()=>hidden.value?relu(x+y):x,
+      ()=>hidden.value?relu(-x-y):y,
+      label?blue:orange,{size:7}))
+    const boundary=(k,visible)=>{
+      const p=t=>point(()=>t,()=>k()-t,green,{visible:false})
+      board.create('line',[p(0),p(1)],{...fixed,strokeColor:green,strokeWidth:3,visible})
+    }
+    boundary(()=>threshold.value,true)
+    boundary(()=>-threshold.value,()=>!hidden.value)
   }
   if(props.kind==='gradient'){
     graph(x=>(x-2)**2,-5,7)
@@ -120,7 +159,7 @@ onMounted(()=>{
   }
   board.unsuspendUpdate()
 })
-watch([a,b,c,slope,intercept,w,complex,angle,offset],()=>board?.update())
+watch([a,b,c,slope,intercept,w,complex,angle,offset,sigma,zs,logitW,logitB,hidden,threshold],()=>board?.update())
 onBeforeUnmount(()=>{if(board)JXG.JSXGraph.freeBoard(board)})
 </script>
 
@@ -155,9 +194,28 @@ onBeforeUnmount(()=>{if(board)JXG.JSXGraph.freeBoard(board)})
       <p class="hint">Blue: true positives among positive results; orange: false positives.</p>
     </template>
     <template v-if="kind==='regression'">
-      <label>Weight <input v-model.number="slope" type="range" min="-1" max="3" step=".05"> {{slope.toFixed(2)}}</label>
-      <label>Bias <input v-model.number="intercept" type="range" min="-2" max="3" step=".05"> {{intercept.toFixed(2)}}</label>
+      <label>Weight <input v-model.number="slope" type="range" min="0" max="3" step=".05"> {{slope.toFixed(2)}}</label>
+      <label>Bias <input v-model.number="intercept" type="range" min="-3" max="5" step=".05"> {{intercept.toFixed(2)}}</label>
       <p class="metric">MSE {{mse.toFixed(3)}}</p>
+      <p class="hint">Blue: flats · green: model · orange: residuals</p>
+    </template>
+    <template v-if="kind==='noise'">
+      <label>Noise σ <input v-model.number="sigma" type="range" min="0" max="2.5" step=".1"> {{sigma.toFixed(1)}}</label>
+      <div class="controls"><button @click="resample()">New sample</button></div>
+      <p class="metric">σ² = {{(sigma**2).toFixed(2)}} · sample MSE {{noiseMse.toFixed(2)}}</p>
+      <p class="hint">Green: true rule y = 2x · blue: what we observe</p>
+    </template>
+    <template v-if="kind==='sigmoid'">
+      <label>Weight <input v-model.number="logitW" type="range" min="-2" max="6" step=".1"> {{logitW.toFixed(1)}}</label>
+      <label>Bias <input v-model.number="logitB" type="range" min="-4" max="4" step=".1"> {{logitB.toFixed(1)}}</label>
+      <p class="metric">Cross-entropy {{crossEntropy.toFixed(3)}}</p>
+      <p class="hint">Blue: class 1 · orange: class 0 · green: p(class 1 | x)</p>
+    </template>
+    <template v-if="kind==='mlp'">
+      <div class="controls"><button @click="hidden=false" :aria-pressed="!hidden">Input space (x₁, x₂)</button><button @click="hidden=true" :aria-pressed="hidden">Hidden space (h₁, h₂)</button></div>
+      <label>Threshold <input v-model.number="threshold" type="range" min="0" max="2.5" step=".1"> {{threshold.toFixed(1)}}</label>
+      <p class="metric">Accuracy: {{mlpScore*25}}%</p>
+      <p class="hint">Blue: positive · orange: negative</p>
     </template>
     <template v-if="kind==='gradient'">
       <label>Learning rate <input v-model.number="eta" type="range" min=".05" max="1.25" step=".05"> {{eta.toFixed(2)}}</label>
@@ -181,7 +239,7 @@ onBeforeUnmount(()=>{if(board)JXG.JSXGraph.freeBoard(board)})
 
 <style scoped>
 .experiment { margin: 0.4rem 0 0 0.7rem; font-size: 15px; color:#172554; }
-.plot { width:100%; height:245px; border:1px solid #cbd5e1; border-radius:8px; background:#fff; }
+.plot { width:100%; height:218px; border:1px solid #cbd5e1; border-radius:8px; background:#fff; }
 label { display:flex; align-items:center; gap:0.6rem; margin:0.4rem 0; font-size:14px; }
 input[type=range] { flex:1; min-width:70px; accent-color:#2563eb; }
 .metric { font-weight:700; font-size:19px; margin:0.45rem 0; font-variant-numeric:tabular-nums; }

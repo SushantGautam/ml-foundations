@@ -19,22 +19,24 @@ Build with `npm run build`. The output is in `dist/`.
 
 ## Teach in 60 minutes
 
-| Time | Topic |
+| Time | Act |
 | --- | --- |
-| 0–6 min | Introduction and audience challenge |
-| 6–18 min | Linear algebra |
-| 18–28 min | Probability and Bayes |
-| 28–39 min | ML models and loss |
-| 39–46 min | Gradient descent |
-| 46–54 min | Generalization and XOR |
-| 54–60 min | Deep learning bridge and exit ticket |
+| 0–5 min | Opening challenge: price a flat |
+| 5–15 min | Represent: vectors, dot products, matrices |
+| 15–29 min | Uncertainty: noise, expectation, Bayes, likelihood to loss |
+| 29–44 min | Learn: objective, regression, gradients, SGD |
+| 44–49 min | Generalize: overfitting, data splits |
+| 49–57 min | Go nonlinear: logistic regression, XOR, MLP |
+| 57–60 min | Recap and exit ticket |
 
 Use Slidev's presenter view for timed speaker notes. The last slide is optional reading. All data are synthetic. Each experiment runs in the browser without a backend, account or API.
 
 ## Design
 
 - `slides.md`: lecture, equations, questions and notes.
-- `components/Experiment.vue`: nine interactive experiments powered by Vue and JSXGraph.
+- `components/Experiment.vue`: twelve interactive experiments powered by Vue and JSXGraph.
+- `components/Step.vue`: progress bar across the five acts.
+- `styles/index.css`: shared slide design.
 - `package.json`: minimal dependencies.
 - `.github/workflows/deploy.yml`: static deployment.
 
