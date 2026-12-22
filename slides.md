@@ -20,7 +20,10 @@ fonts:
 
 <p class="big">What actually happens inside<br/>the models you use?</p>
 
-<p class="muted mt-8">Sushant Gautam</p>
+<div class="author mt-8">
+<img src="/sushant.webp" alt="Sushant Gautam" />
+<div><b>Sushant Gautam</b><br/><a href="mailto:sushant@simula.no">sushant@simula.no</a> · <a href="https://sushant.no">sushant.no</a></div>
+</div>
 
 </div>
 <div class="text-center">
@@ -923,6 +926,11 @@ Otherwise all layers collapse into one linear map.
 </div>
 
 <p class="text-center big mt-8">Questions?</p>
+
+<div class="author center">
+<img src="/sushant.webp" alt="Sushant Gautam" />
+<div><b>Sushant Gautam</b><br/><a href="mailto:sushant@simula.no">sushant@simula.no</a> · <a href="https://sushant.no">sushant.no</a></div>
+</div>
 
 <div class="takeaway"><span>Slides: <a href="https://ml-foundations.sushant.no/">ml-foundations.sushant.no</a></span><em>Thank you</em></div>
 

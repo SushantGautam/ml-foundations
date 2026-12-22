@@ -22,3 +22,6 @@
 #slidev-goto-dialog.-top-20 { visibility:hidden; }
 .title-slide h1 { font-size:46px; line-height:1.12; white-space:nowrap; }
 .slidev-layout h1 + p { opacity:1; }
+.author { display:flex; align-items:center; gap:14px; font-size:15px; }
+.author img { width:72px; height:72px; border-radius:50%; object-fit:cover; object-position:center 30%; }
+.author.center { justify-content:center; margin-top:18px; }
