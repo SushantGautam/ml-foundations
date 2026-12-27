@@ -1,6 +1,7 @@
 ---
 theme: default
 title: From Math to Machine Learning
+favicon: /favicon.svg
 info: ANAIS 2026 · Interactive foundations
 colorSchema: light
 transition: fade
@@ -145,7 +146,7 @@ You silently chose:
 - to ignore rain and traffic (**noise**),
 - a belief that the next ride is **like these**.
 
-<p class="muted">A fare is a number: <b>regression</b>. Accept or not, or bike, taxi, bus: <b>classification</b>.</p>
+<p class="muted">A fare is a number: <b>regression</b>.<br>Accept or not, or bike, taxi, bus: <b>classification</b>.</p>
 
 </v-click>
 
@@ -371,7 +372,7 @@ $$
 
 This is a **linear model**: a shape *we choose*. 
 
-$\mathbf{w}\cdot\mathbf{x}$ is the **dot product**: multiply matching entries, add.
+$\mathbf{w}\cdot\mathbf{x}$ is the **dot product**:<br>multiply matching entries, add.
 
 <div class="legend">
 
@@ -388,9 +389,7 @@ $\mathbf{w}\cdot\mathbf{x}$ is the **dot product**: multiply matching entries, a
 
 If $\mathbf{x}=(7,\,20)$, $\mathbf{w}=(25,\,0.5)$ and $b=40$
 
-$\hat y=25{\times}7+0.5{\times}20+40$
-<br>= 
-**NPR 225**.
+$\hat y=25{\times}7+0.5{\times}20+40$ = **NPR 225**.
 
 </div>
 
@@ -401,7 +400,7 @@ $\hat y=25{\times}7+0.5{\times}20+40$
 </div>
 </div>
 
-<div class="takeaway"><span>A dot product is large when two arrows are <b>long and point the same way</b>.</span><em>Next: more features</em></div>
+<div class="takeaway"><span>A dot product is large when two arrows are <b>long and point the same way</b>.</span><em>Next: many at once</em></div>
 
 <!--
 **07:32 to 09:15** · 137 words · 40 s activity
@@ -417,66 +416,14 @@ This multiply and add is a dot product, and a model built this way is a linear m
 
 <Step :n="1" />
 
-# More features, same recipe
-
-<div class="terms"><span>dot product</span></div>
-
-<p class="big">Now all six features: <b>multiply each pair, add them all, add the bias</b>.</p>
-
-| Feature | $x_j$ (this ride) | $w_j$ (weight) | $w_j \times x_j$ |
-|---|---:|---:|---:|
-| distance (km) | 7 | 25 | 175 |
-| time (minutes) | 20 | 0.5 | 10 |
-| passengers | 1 | 10 | 10 |
-| hour of day | 18 | 0 | 0 |
-| rain (1 = yes) | 1 | 30 | 30 |
-| weekend (1 = yes) | 0 | 20 | 0 |
-| **sum, plus bias $b=40$** | | | **225 + 40 = NPR 265** |
-
-<div class="cols even">
-<div>
-
-$$
-\begin{aligned}\mathbf{x}&=(7,\;20,\;1,\;18,\;1,\;0)\\\mathbf{w}&=(25,\;0.5,\;10,\;0,\;30,\;20)\end{aligned}
-$$
-
-</div>
-<div>
-
-$$
-\hat y=\mathbf{w}\cdot\mathbf{x}+b=\sum_{j=1}^{d}w_jx_j+b
-$$
-
-</div>
-</div>
-
-<div class="legend">
-
-- $j$: which feature
-- $d$: how many features, here 6
-- $\sum$: add them all up
-
-</div>
-
-<div class="takeaway"><span>Six features or six million: the <b>same dot product</b>.</span><em>Next: many at once</em></div>
-
-<!--
-**09:15 to 09:43** · 40 words · 10 s activity
-
-More features? Nothing new. One vector of features, one of weights, in the same order. Multiply each pair and add. Rain adds thirty, the hour adds nothing, total 265. Six features or six million, it is the same dot product.
--->
-
----
-
-<Step :n="1" />
-
 # Matrices: many predictions at once
 
 <div class="terms"><span>design matrix</span><span>vectorisation</span></div>
 
 <div class="merge">
 
-<p>Three passengers ask for a price at the same time. Same weights, only the ride's features change.</p>
+Three passengers ask for a price at once, with six features each.<br>
+Features: distance, time, passengers, hour, rain, weekend. One ride: $\hat y=\mathbf{w}\cdot\mathbf{x}+b=\sum_{j=1}^{6}w_jx_j+b$
 
 $$
 \begin{aligned}
@@ -513,9 +460,9 @@ Row · weights = one price. **Shapes:** $(3\times\mathbf{6})(\mathbf{6}\times1)\
 <div class="takeaway"><span>A network layer is <b>a matrix applied to vectors</b>.</span><em>Next: why predictions miss</em></div>
 
 <!--
-**09:43 to 11:00** · 123 words · 20 s activity
+**09:15 to 10:40** · 141 words · 20 s activity
 
-Now three passengers ask at once. We could write three long sums, but the weights are the same every time. With a million rides, nobody wants a million lines.
+More features work the same way. With all six, we multiply each pair, add, and add the bias. Now three passengers ask at once. We could write three long sums, but the weights are the same every time. With a million rides, nobody wants a million lines.
 
 Stack the rides into a table, one row per ride: a matrix. Multiply by the weight vector. Each row gives one price: 265, 155 and 135.
 
@@ -535,7 +482,7 @@ A million rides or a thousand features, the formula stays this short. This is ca
 <div class="cols">
 <div>
 
-The same trip can cost different amounts on different days.
+Same trip, different fare on different days.
 
 $$
 Y=f(x)+\varepsilon
@@ -553,7 +500,7 @@ $$
 
 <div class="example">
 
-**Example:** for 4 km the pattern says NPR 150. Actual fares: 142, 163, 148. Often the noise is assumed **bell-shaped** (Gaussian).
+**Example:** for 4 km the pattern says NPR 150. <br>Actual fares: 142, 163, 148.<br>Noise is often assumed **bell-shaped** (Gaussian).
 
 </div>
 
@@ -570,7 +517,7 @@ $$
 <div class="takeaway"><span>The goal is the <b>pattern</b>, not the noise around it.</span><em>Next: the shape of noise</em></div>
 
 <!--
-**11:00 to 12:44** · 139 words · 40 s activity
+**10:40 to 12:24** · 139 words · 40 s activity
 
 Step two. So far the fare followed the rule exactly. Real life does not.
 
@@ -594,7 +541,7 @@ Even if we knew the true rule perfectly, we would still make errors. So a good m
 <div class="cols">
 <div>
 
-The **Gaussian** (or **normal**) distribution: values near the middle are common, values far away are rare.
+The **Gaussian** (or **normal**) distribution: <br>middle values are common, far ones are rare.
 
 $$
 Y\sim\mathcal{N}(\mu,\;\sigma^2)
@@ -611,7 +558,7 @@ $$
 
 <div class="example">
 
-**Example:** 4 km fares with $\mu=150$, $\sigma=10$. Most fares (95%) fall between NPR 130 and 170.
+**Example:** 4 km fares with $\mu=150$, $\sigma=10$.<br>Most fares (95%) fall between NPR 130 and 170.
 
 </div>
 
@@ -634,7 +581,7 @@ It gets lower: the total area is always 1.
 <div class="takeaway"><span>Two numbers, <b>mean and spread</b>, describe the whole curve.</span><em>Next: summarising randomness</em></div>
 
 <!--
-**12:44 to 14:19** · 131 words · 35 s activity
+**12:24 to 13:59** · 131 words · 35 s activity
 
 Back to our fares. But what does the noise itself look like? Very often, like a bell.
 
@@ -668,7 +615,7 @@ Coin (heads $=1$, tails $=0$): $\mathbb{E}[X]=0.5$
 
 </div>
 
-More data, less wobble: 100 times more flips gives about 10 times less spread.
+More data, less wobble.<br>100 times more flips: about 10 times less spread.
 
 <div class="try">
 
@@ -683,7 +630,7 @@ More data, less wobble: 100 times more flips gives about 10 times less spread.
 <div class="takeaway"><span>A training loss is a <b>sample average</b> standing in for the long-run one.</span><em>Next: using information</em></div>
 
 <!--
-**14:19 to 16:03** · 128 words · 45 s activity
+**13:59 to 15:43** · 128 words · 45 s activity
 
 If single values jump around, what can we rely on? Averages.
 
@@ -706,7 +653,7 @@ class: roomy
 
 <div class="terms"><span>conditional probability</span></div>
 
-You booked a ride. You are waiting by the road, and your rider **has not moved for 3 minutes**. Will they cancel?
+You booked a ride and are waiting by the road. Your rider **has not moved for 3 minutes**. Will they cancel?
 
 $P(A\mid B)$ reads “**probability of A, given B**”: look only at the cases where B happened.
 
@@ -724,14 +671,14 @@ $P(\text{cancel})=5\%$
 
 $P(\text{still}\mid\text{cancel})=80\%$
 
-riders who cancel mostly sit still first
+cancelling riders mostly sit still
 
 </div>
 <div class="card">
 
 $P(\text{still}\mid\text{come})=20\%$
 
-riders who come can sit still too: traffic
+coming riders: still in traffic
 
 </div>
 </div>
@@ -745,7 +692,7 @@ riders who come can sit still too: traffic
 <div class="takeaway"><span><i>P(A | B)</i> and <i>P(B | A)</i> are <b>different questions</b>.</span><em>Next: flip the condition</em></div>
 
 <!--
-**16:03 to 17:56** · 148 words · 45 s activity
+**15:43 to 17:36** · 148 words · 45 s activity
 
 So far we described uncertainty: fares vary, and averages settle. But often a new clue arrives. How much should it change what we believe?
 
@@ -771,11 +718,13 @@ class: roomy
 <div class="cols">
 <div>
 
-We know $P(\text{still}\mid\text{cancel})$. We want the **reverse**, $P(\text{cancel}\mid\text{still})$. Imagine **10,000** rides:
+We know $P(\text{still}\mid\text{cancel})$. <br>We want the **reverse**, $P(\text{cancel}\mid\text{still})$.
+
+Imagine **10,000** rides:
 
 <p><b>Step 1.</b> Split them using the 5% cancel rate.</p>
 
-<p><b>Step 2.</b> See who sits still: 80% of cancels, 20% of the rest.</p>
+<p><b>Step 2.</b> Who sits still: 80% of cancels, 20% of the rest.</p>
 
 <div class="example">
 
@@ -798,7 +747,7 @@ $\dfrac{400}{400+1900}=\dfrac{400}{2300}\approx17\%$
 <div class="takeaway"><span>The <b>prior (base rate)</b> matters as much as the evidence.</span><em>Next: the formula</em></div>
 
 <!--
-**17:56 to 19:11** · 87 words · 35 s activity
+**17:36 to 18:51** · 87 words · 35 s activity
 
 We know how often a cancelling rider sits still. We want the reverse: given a still rider, how often is it a cancel? Let us imagine ten thousand rides.
 
@@ -837,7 +786,7 @@ $$
 
 <div class="try">
 
-**Rainy evening, 20% cancel?** Change only the prior: 17% becomes **50%**.
+**Rainy evening, 20% cancel?**<br>Change only the prior: 17% becomes **50%**.
 
 </div>
 
@@ -848,7 +797,7 @@ $$
 <div class="takeaway"><span>Change the <b>prior</b>, and the same clue means something else.</span><em>Next: two kinds of task</em></div>
 
 <!--
-**19:11 to 20:18** · 90 words · 25 s activity
+**18:51 to 19:58** · 90 words · 25 s activity
 
 Bayes' theorem is these steps in one line. The top is our four hundred, the bottom is everyone sitting still. Three words to remember. The prior is what we believed before looking: five percent. The likelihood is how probable sitting still is for a rider who will cancel: eighty percent. The posterior is what we believe after seeing it: seventeen percent.
 
@@ -885,7 +834,7 @@ A model guesses. **What kind of answer** do we want? That decides the loss.
 <div class="takeaway"><span>A <b>number</b> is regression. A <b>category</b> is classification.</span><em>Next: regression loss</em></div>
 
 <!--
-**20:18 to 21:01** · 71 words · 10 s activity
+**19:58 to 20:41** · 71 words · 10 s activity
 
 Before we build a loss, ask what kind of answer we want.
 
@@ -908,26 +857,10 @@ clicks: 1
 
 The real fare is **140**. Model A guesses **130**, B **120**, C **150**. How wrong is each?
 
-<div class="cols even">
+<div class="cols even" style="align-items:start">
 <div>
 
-<div v-if="$clicks === 0">
-
-| Model | Guess $\hat y$ | Error $y-\hat y$ |
-|---|---:|---:|
-| **A** | 130 | 10 |
-| **B** | 120 | 20 |
-| **C** | 150 | −10 |
-
-<div class="try">
-
-**Predict:** B's error is two times A's. Should B's loss be two times A's, or more?
-
-</div>
-
-</div>
-
-<div v-if="$clicks >= 1">
+<div class="reveal" :class="{ ask: $clicks < 1 }">
 
 | Model | Guess $\hat y$ | Error $y-\hat y$ | Absolute $\lvert y-\hat y\rvert$ | Squared $(y-\hat y)^2$ |
 |---|---:|---:|---:|---:|
@@ -935,7 +868,23 @@ The real fare is **140**. Model A guesses **130**, B **120**, C **150**. How wro
 | **B** | 120 | 20 | **20** | **400** |
 | **C** | 150 | −10 | **10** | **100** |
 
-B vs A, **two times** the error: absolute **doubles**, squared is **four times**. C is too high: drop the sign, or +10 and −10 would cancel.
+</div>
+
+<div class="swap">
+<div :style="{ visibility: $clicks < 1 ? 'visible' : 'hidden' }">
+
+<div class="try">
+
+**Predict:** B's error is two times A's.<br>Should B's loss be two times A's, or more?
+
+</div>
+
+</div>
+<div :style="{ visibility: $clicks >= 1 ? 'visible' : 'hidden' }">
+
+B vs A, **two times** the error:<br>absolute **doubles**, squared is **four times**.
+
+C is too high: drop the sign, or ±10 cancel.
 
 $$
 \text{MSE}=\frac1n\sum_{i=1}^{n}(y_i-\hat y_i)^2\qquad\text{MAE}=\frac1n\sum_{i=1}^{n}\lvert y_i-\hat y_i\rvert
@@ -944,21 +893,22 @@ $$
 A, B, C as three rides: $\text{MSE}=200$, $\text{MAE}\approx13.3$.
 
 </div>
+</div>
 
 </div>
 <div :style="{ visibility: $clicks >= 1 ? 'visible' : 'hidden' }">
 <img src="/sqerr.svg?v=4" class="w-full" alt="Two loss curves with errors of minus 10, 10 and 20: squared error is a parabola, absolute error a V shape" />
 
-- **MSE** (usual choice): big misses hurt most; smooth near the best fit.
-- **MAE**: twice the error, twice the loss; use when some fares are wrong entries.
+- **MSE** (usual): big misses hurt most.
+- **MAE**: use when some fares are wrong entries.
 
 </div>
 </div>
 
-<div class="takeaway"><span><b>MSE</b> squares each error; <b>MAE</b> only drops the sign.</span><em>Next: minimise it</em></div>
+<div class="takeaway"><span :style="{ visibility: $clicks >= 1 ? 'visible' : 'hidden' }"><b>MSE</b> squares each error; <b>MAE</b> only drops the sign.</span><em>Next: minimise it</em></div>
 
 <!--
-**21:01 to 22:32** · 153 words · 20 s activity
+**20:41 to 22:12** · 153 words · 20 s activity
 
 We start with the fare. The real fare was 140 rupees. Model A guessed 130, so it is wrong by 10. Model B guessed 120, so it is wrong by 20. Model C guessed 150, too high, so its error is minus 10. Should B be punished twice as much as A, or more? [Let them answer.]
 
@@ -1022,7 +972,7 @@ $\theta\leftarrow\theta-\eta\nabla L$
 <div class="takeaway"><span>Training = <b>updating parameters</b> to minimise the loss.</span><em>Next: try it yourself</em></div>
 
 <!--
-**22:32 to 23:25** · 83 words · 15 s activity
+**22:12 to 23:05** · 83 words · 15 s activity
 
 Step three: learning. We can now say what learning means, with three parts.
 
@@ -1073,10 +1023,10 @@ $$
 <Experiment kind="regression" />
 </div>
 
-<div class="takeaway"><span><v-click>Best fit: <b>w ≈ 24.7, b ≈ 51.3</b>, so a 7 km ride ≈ NPR 224.</v-click></span><em>Next: stop guessing</em></div>
+<div class="takeaway"><span><v-click>Best fit: <b>w ≈ 24.7, b ≈ 51.3</b>, so a 7 km ride ≈ NPR 224.</v-click></span><a class="play" href="https://playground.tensorflow.org/#problem=regression&dataset=circle&regDataset=reg-plane&activation=linear&networkShape=&learningRate=0.03&regularization=none&regularizationRate=0&noise=0&percTrainData=70&batchSize=10&showTestData=false&discretize=false&x=true&y=true" target="_blank" title="regression with no hidden layer">▶ Try: regression</a><em>Next: stop guessing</em></div>
 
 <!--
-**23:25 to 25:37** · 157 words · 60 s activity
+**23:05 to 25:17** · 157 words · 60 s activity
 
 Before the computer does it, you do it.
 
@@ -1123,16 +1073,16 @@ $$
 
 <div class="example">
 
-**Example:** ride $x=4$ km, true $y=150$ (NPR). Start with $w=10,\ b=0$, so $\hat y=40$ and $\ell=(40-150)^2=12{,}100$.
+**Example:** ride $x=4$ km, true $y=150$ (NPR), start $w=10,\ b=0$.<br>So $\hat y=40$ and $\ell=(40-150)^2=12{,}100$.
 
-$\frac{\partial\ell}{\partial w}=2\times(40-150)\times4=-880$. Negative: **raising** $w$ lowers the loss.
+$\frac{\partial\ell}{\partial w}=2\times(40-150)\times4=-880$. Negative: **raising** $w$ lowers loss.
 
 </div>
 
 <div class="takeaway"><span>The gradient points <b>uphill</b>, so we step the other way.</span><em>Next: take the steps</em></div>
 
 <!--
-**25:37 to 26:53** · 142 words · 10 s activity
+**25:17 to 26:33** · 142 words · 10 s activity
 
 The answer is the gradient. It tells us how much the loss changes when we change a parameter a little.
 
@@ -1170,7 +1120,7 @@ $$
 
 Toy loss $L(w)=(w-2.5)^2$, gradient $2(w-2.5)$.
 
-At $w=-2$: gradient $=-9$, so with $\eta=0.2$, new $w=-2+1.8=-0.2$.
+At $w=-2$: gradient $=-9$.<br>With $\eta=0.2$: new $w=-2+1.8=-0.2$.
 
 </div>
 
@@ -1193,7 +1143,7 @@ Slow, one jump, bouncing, flying away (on this curve).
 <div class="takeaway"><span>Too small is slow. <b>Too large never arrives.</b></span><em>Next: when data are huge</em></div>
 
 <!--
-**26:53 to 29:09** · 122 words · 80 s activity
+**26:33 to 28:49** · 122 words · 80 s activity
 
 Now repeat that step many times. New weight equals old weight, minus a step size, times the gradient. This is gradient descent.
 
@@ -1260,7 +1210,7 @@ $$
 <div class="takeaway"><span>This loop, with refinements, <b>trains today’s large models</b>.</span><em>Next: better steps</em></div>
 
 <!--
-**29:09 to 30:08** · 107 words · 10 s activity
+**28:49 to 29:48** · 107 words · 10 s activity
 
 There is one practical problem. To compute the gradient exactly, we must look at every example before taking a single step. With a million rides, that is slow.
 
@@ -1282,9 +1232,9 @@ This loop, with improvements, is how today's large models are trained.
 <div class="cols">
 <div>
 
-In a narrow valley, plain gradient descent **zig-zags** on the steep side and **crawls** along the flat side.
+In a narrow valley, plain gradient descent<br>**zig-zags** on the steep side, **crawls** along the flat.
 
-- **Momentum**: keep part of the last step, like a rolling ball
+- **Momentum**: keep part of the last step, like a ball
 - **RMSProp**: each parameter gets its own step size
 - **Adam**: both ideas together
 
@@ -1301,7 +1251,7 @@ $$
 
 <div class="try">
 
-**Try:** press “10 steps” a few times. Who gets to the bottom first?
+**Try:** press “10 steps” a few times.<br>Who gets to the bottom first?
 
 </div>
 
@@ -1312,7 +1262,7 @@ $$
 <div class="takeaway"><span>Same gradients, <b>smarter steps</b>. Adam is a common default.</span><em>Next: accept or decline</em></div>
 
 <!--
-**30:08 to 31:54** · 133 words · 45 s activity
+**29:48 to 31:34** · 133 words · 45 s activity
 
 What are those improvements? Picture a long narrow valley. It is steep from side to side and almost flat along its length. Plain gradient descent jumps between the steep walls, and crawls along the floor.
 
@@ -1336,7 +1286,7 @@ This is a toy example, and on other problems the ranking can change. But when yo
 <div class="cols">
 <div>
 
-Will a rider accept your request? We want an answer between 0 and 1.
+Will a rider accept your request?<br>We want an answer between 0 and 1.
 
 $$
 \hat p=\sigma(z)=\frac1{1+e^{-z}},\qquad z=wx+b
@@ -1361,7 +1311,7 @@ $z=-2\to12\%$, $z=0\to50\%$, $z=2\to88\%$
 
 <div class="try">
 
-**Try:** lower the loss. Then make $w$ very steep. What happens to the wrong dots?
+**Try:** lower the loss. Then make $w$ very steep.<br>What happens to the wrong dots?
 
 </div>
 
@@ -1373,7 +1323,7 @@ $z=-2\to12\%$, $z=0\to50\%$, $z=2\to88\%$
 <div class="takeaway"><span>This is <b>logistic regression</b>: linear score, sigmoid, cross-entropy.</span><em>Next: its loss</em></div>
 
 <!--
-**31:54 to 33:38** · 150 words · 35 s activity
+**31:34 to 33:18** · 150 words · 35 s activity
 
 We can now fit a number. Back to classification: will a rider accept your request? We want a probability, between zero and one.
 
@@ -1424,7 +1374,7 @@ $$
 </div>
 <div>
 
-<p><b>Why −log?</b> Same winner as −likelihood, but a <b>sum</b> we can compute and learn from.</p>
+<p><b>Why −log?</b> Same winner as −likelihood,<br>but a <b>sum</b> we can compute and learn from.</p>
 <img src="/neglog.svg?v=20" alt="Curve of loss equal to minus log p: 0.9 gives 0.11, 0.5 gives 0.69, 0.1 gives 2.3, 0.05 gives 3.0" />
 
 </div>
@@ -1433,7 +1383,7 @@ $$
 <div class="takeaway"><span>Higher likelihood, <b>lower loss</b>. This −log loss is <b>cross-entropy</b>.</span><em>Next: a confident mistake</em></div>
 
 <!--
-**33:38 to 35:10** · 146 words · 25 s activity
+**33:18 to 34:50** · 146 words · 25 s activity
 
 How do we score a probability? We ask how probable each model made what really happened.
 
@@ -1484,7 +1434,7 @@ A was **95% sure and wrong**:
 <br>that one ride costs **3.00**, and **B now wins**. 
 
 One surprise does not prove A is bad: 
-<br> <b>over many rides it averages out </b>.
+<br> <b>over many rides it averages out</b>.
 
 </div>
 
@@ -1495,7 +1445,7 @@ One surprise does not prove A is bad:
 <div class="takeaway"><span><b>Confident and wrong</b> costs far more than unsure.</span><em>Next: more than two choices</em></div>
 
 <!--
-**35:10 to 36:06** · 78 words · 20 s activity
+**34:50 to 35:46** · 78 words · 20 s activity
 
 Now a third ride. You offer 250 in heavy rain, and it is declined. Model A was 95 percent sure it would be accepted. Model B was less sure. Who has the lower loss now? [Let them guess. Click.]
 
@@ -1521,7 +1471,7 @@ $$
 p_k=\frac{e^{z_k}}{\sum_j e^{z_j}}
 $$
 
-Make every score positive with $e^{z}$, then divide by the total.
+Make every score positive with $e^{z}$,<br>then divide by the total.
 
 </div>
 <div>
@@ -1549,7 +1499,7 @@ You took the **taxi**. Loss $=-\log 0.24=1.41$. It is the same **cross-entropy**
 <div class="takeaway"><span><b>Softmax</b>: one score per class, probabilities that add to 1.</span><em>Next: is low loss enough?</em></div>
 
 <!--
-**36:06 to 37:09** · 105 words · 15 s activity
+**35:46 to 36:49** · 105 words · 15 s activity
 
 Many questions have more than two answers: bike, taxi or bus?
 
@@ -1573,7 +1523,7 @@ In the figure, only the output head changes: a number for a fare, a sigmoid for 
 <div class="cols">
 <div>
 
-Like an exam: memorising last year’s answers is not understanding.
+Like an exam: memorising old answers<br>is not understanding.
 
 <div class="legend">
 
@@ -1586,13 +1536,13 @@ Like an exam: memorising last year’s answers is not understanding.
 
 <div class="try">
 
-**Predict:** flat, straight or wiggly. Which does best on training data? On test data?
+**Predict:** flat, straight or wiggly?<br>Which is best on training data? On test data?
 
 </div>
 
 <v-click>
 
-Flat **underfits**. Wiggly **overfits**: zero training error, high test error. Straight is just right.
+Flat **underfits**. Straight is just right.<br>Wiggly **overfits**: zero training error, high test error.
 
 </v-click>
 
@@ -1600,10 +1550,10 @@ Flat **underfits**. Wiggly **overfits**: zero training error, high test error. S
 <Experiment kind="generalization" />
 </div>
 
-<div class="takeaway"><span>Too simple <b>underfits</b>. Too flexible <b>overfits</b>.</span><em>Next: how to tell</em></div>
+<div class="takeaway"><span>Too simple <b>underfits</b>. Too flexible <b>overfits</b>.</span><a class="play" href="https://playground.tensorflow.org/#problem=classification&dataset=gauss&regDataset=reg-plane&activation=relu&networkShape=8,8,8&learningRate=0.03&regularization=none&regularizationRate=0&noise=50&percTrainData=10&batchSize=10&showTestData=true&discretize=false&x=true&y=true&seed=0.40808" target="_blank" title="force overfitting">▶ Try: overfitting</a><em>Next: how to tell</em></div>
 
 <!--
-**37:09 to 38:32** · 94 words · 40 s activity
+**36:49 to 38:12** · 94 words · 40 s activity
 
 Step four. Is a small loss enough?
 
@@ -1645,7 +1595,7 @@ Like the final exam: use once
 </div>
 </div>
 
-**When it overfits:** get more data, simplify the model, **regularise**, or stop early.
+**When it overfits:** get more data, simplify the model, **regularise**, or stop early.<br>Neural networks also use **dropout**: switch off random units while training.
 
 <div class="cols even">
 <div>
@@ -1666,7 +1616,7 @@ Like the final exam: use once
 
 <div class="try">
 
-**Try** (L2 here): move λ. Too small overfits, too large underfits.
+**Try** (L2 here): move λ.<br>Too small overfits, too large underfits.
 
 </div>
 
@@ -1674,14 +1624,14 @@ Like the final exam: use once
 <Experiment kind="regularise" />
 </div>
 
-<div class="takeaway"><span>A test score is only meaningful if the test set was <b>never used to decide</b>.</span><em>Next: beyond lines</em></div>
+<div class="takeaway"><span>A test score is only meaningful if the test set was <b>never used to decide</b>.</span><a class="play" href="https://playground.tensorflow.org/#problem=classification&dataset=gauss&regDataset=reg-plane&activation=relu&networkShape=8,8,8&learningRate=0.03&regularization=L2&regularizationRate=0.03&noise=50&percTrainData=10&batchSize=10&showTestData=true&discretize=false&x=true&y=true&seed=0.40808" target="_blank" title="same data as the overfitting demo, now with L2">▶ Try: add L2</a><em>Next: beyond lines</em></div>
 
 <!--
-**38:32 to 39:41** · 107 words · 20 s activity
+**38:12 to 39:21** · 107 words · 20 s activity
 
 So we split the data. Training is homework, validation is the mock exam for choosing models, and test is the final exam, used once.
 
-If a model overfits, get more data, simplify it, stop earlier, or penalise large weights. That last one is regularisation.
+If a model overfits, get more data, simplify it, stop earlier, or penalise large weights. That last one is regularisation. In neural networks there is also dropout: each training step switches off some units at random, so no unit can be relied on too much.
 
 The wiggly curve needs very large weights. Raise lambda: they shrink, the curve calms, and test error falls from 2.38 to 0.17. Too far, and it goes flat and underfits.
 
@@ -1708,7 +1658,7 @@ Rule: **blue** if the two inputs have the same sign.
 | 1 | −1 | orange |
 | −1 | 1 | orange |
 
-A linear model can only cut the plane with **one straight line**.
+A linear model cuts the plane with<br>**one straight line**.
 
 <div class="try">
 
@@ -1718,7 +1668,7 @@ A linear model can only cut the plane with **one straight line**.
 
 <v-click>
 
-Impossible: 3 of 4 is the best. **Two** lines could do it: next, the network draws them.
+Impossible: 3 of 4 is the best.<br>**Two** lines could do it: the network draws them next.
 
 </v-click>
 
@@ -1729,7 +1679,7 @@ Impossible: 3 of 4 is the best. **Two** lines could do it: next, the network dra
 <div class="takeaway"><span>More training cannot fix a model that <b>cannot express</b> the answer.</span><em>Next: create better features</em></div>
 
 <!--
-**39:41 to 41:07** · 110 words · 35 s activity
+**39:21 to 40:47** · 110 words · 35 s activity
 
 Step five. When is a straight line not enough? Let us leave the rides for a moment and look at the smallest puzzle that breaks it.
 
@@ -1755,7 +1705,7 @@ More data and more training will not help. The model simply cannot express the a
 
 <div class="try">
 
-**Try:** click a row, then switch views on the right. Why is one line now enough?
+**Try:** click a row, then switch views.<br>Why is one line now enough?
 
 </div>
 
@@ -1763,10 +1713,10 @@ More data and more training will not help. The model simply cannot express the a
 <Experiment kind="mlp" />
 </div>
 
-<div class="takeaway"><span>A hidden layer makes the problem <b>easy</b>. I chose the weights; training <b>learns</b> them.</span><em>Next: the bend</em></div>
+<div class="takeaway"><span>A hidden layer makes the problem <b>easy</b>. I chose the weights; training <b>learns</b> them.</span><a class="play" href="https://playground.tensorflow.org/#problem=classification&dataset=xor&regDataset=reg-plane&activation=relu&networkShape=4&learningRate=0.03&regularization=none&regularizationRate=0&noise=0&percTrainData=70&batchSize=10&showTestData=false&discretize=false&x=true&y=true" target="_blank" title="XOR with 4 hidden units">▶ Try: XOR solved</a><em>Next: the bend</em></div>
 
 <!--
-**41:07 to 42:00** · 72 words · 20 s activity
+**40:47 to 41:40** · 72 words · 20 s activity
 
 The trick: first compute two new features, then draw the line.
 
@@ -1791,10 +1741,10 @@ The bend is called the **activation function**. Without it, many layers collapse
 
 For hidden layers, start with **ReLU**.
 
-<div class="takeaway"><span>Hidden layers must bend. The <b>output follows the task</b>.</span><em>Next: back to our fare</em></div>
+<div class="takeaway"><span>Hidden layers must bend. The <b>output follows the task</b>.</span><a class="play" href="https://playground.tensorflow.org/#problem=classification&dataset=circle&regDataset=reg-plane&activation=linear&networkShape=4,2&learningRate=0.03&regularization=none&regularizationRate=0&noise=0&percTrainData=70&batchSize=10&showTestData=false&discretize=false&x=true&y=true" target="_blank" title="circle with a linear activation">▶ Try: no bend</a><em>Next: back to our fare</em></div>
 
 <!--
-**42:00 to 42:32** · 58 words · 5 s activity
+**41:40 to 42:12** · 58 words · 5 s activity
 
 The last layer follows the task: linear, meaning no bend, for a fare, sigmoid for yes or no, softmax for many classes. Hidden layers must bend. Sigmoid and tanh flatten at both ends, so learning slows. ReLU does not flatten for positive values, so it is the usual first choice. Leaky ReLU keeps a small slope below zero.
 -->
@@ -1816,7 +1766,7 @@ The **output head and loss stay the same**. **Training learns** the features in 
 <div class="takeaway"><span>Same head, same loss. The <b>features are now learned</b>.</span><em>Next: go deeper</em></div>
 
 <!--
-**42:32 to 42:48** · 23 words · 5 s activity
+**42:12 to 42:28** · 23 words · 5 s activity
 
 For our fare, a hidden layer builds new features, such as rush hour in the rain. Output head and loss stay the same.
 -->
@@ -1833,12 +1783,12 @@ class: roomy
 
 <img src="/deep-net.svg?v=1" class="w-full" alt="A deep network: pixels, then edges, shapes and parts in three hidden layers, then an output head" />
 
-This is **deep learning**: nobody designs the features, **training learns every layer**. The output head is the same as before.
+This is **deep learning**: nobody designs the features, **training learns every layer**.<br>The output head is the same as before.
 
-<div class="takeaway"><span>Each layer builds on the one before.</span><em>Next: how it learns</em></div>
+<div class="takeaway"><span>Each layer builds on the one before.</span><a class="play" href="https://playground.tensorflow.org/#problem=classification&dataset=spiral&regDataset=reg-plane&activation=relu&networkShape=8,8,8,8&learningRate=0.03&regularization=none&regularizationRate=0&noise=0&percTrainData=70&batchSize=10&showTestData=false&discretize=false&x=true&y=true" target="_blank" title="a deep network on a spiral">▶ Try: spiral</a><em>Next: how it learns</em></div>
 
 <!--
-**42:48 to 43:05** · 25 words · 5 s activity
+**42:28 to 42:45** · 25 words · 5 s activity
 
 Stack more layers for a deep network. In photos, early layers find edges, later ones parts, the last names the object. Training finds all this.
 -->
@@ -1857,7 +1807,7 @@ Start with random weights, then repeat: **1.** forward pass, **2.** loss, **3.**
 <img src="/tiny-net.svg?v=5" class="w-full" alt="Forward formulas above the network, loss formula at the loss node, gradient formulas below, flowing backward" />
 <div class="chain">
 
-**Every gradient** (blue: forward, orange: backward):
+**Every gradient** (blue forward, orange back):
 
 | unit | $w$ from $x_1,x_2$ | $h$ | gradient for $v$ | gradient for $w$ |
 |---|---|---:|---:|---|
@@ -1866,17 +1816,15 @@ Start with random weights, then repeat: **1.** forward pass, **2.** loss, **3.**
 | $h_3$ | −1, 1 | 0 | 0 | 0, 0 |
 | $h_4$ | −1, −1 | 0 | 0 | 0, 0 |
 
-<a href="https://playground.tensorflow.org/#activation=relu&dataset=xor&batchSize=10&learningRate=0.03&regularizationRate=0&noise=0&networkShape=4&percTrainData=70&showTestData=false&discretize=false" target="_blank">Watch it happen: train XOR in TensorFlow Playground</a>
-
 </div>
 </div>
 
 **Update** every weight, $w \leftarrow w-0.005\times$ gradient: new $\hat y\approx 8.45$, loss **16 → 2.4**.
 
-<div class="takeaway"><span>Forward, loss, backward, update. <b>Repeat.</b></span><em>Next: put it together</em></div>
+<div class="takeaway"><span>Forward, loss, backward, update. <b>Repeat.</b></span><a class="play" href="https://playground.tensorflow.org/#activation=relu&dataset=xor&batchSize=10&learningRate=0.03&regularizationRate=0&noise=0&networkShape=4&percTrainData=70&showTestData=false&discretize=false" target="_blank">▶ Try: watch it train</a><em>Next: put it together</em></div>
 
 <!--
-**43:05 to 45:04** · 96 words · 75 s activity
+**42:45 to 44:44** · 96 words · 75 s activity
 
 Training is four steps: forward, loss, backward, update. This network has the same shape as the Playground: two inputs, four hidden units, one output. It guesses six, the truth is ten, so the loss is sixteen.
 
@@ -1916,7 +1864,7 @@ $$
 <div class="takeaway"><span>Same words, from this small ride to <b>large models</b>.</span><em>Next: images</em></div>
 
 <!--
-**45:04 to 46:14** · 130 words · 10 s activity
+**44:44 to 45:54** · 130 words · 10 s activity
 
 Remember the equation from the beginning? You can now read it.
 
@@ -1966,7 +1914,7 @@ Move the cat: **new inputs**.
 <div class="takeaway"><span>After the tea break: <b>Anirban Ray</b>, from MLPs to convolutional networks.</span></div>
 
 <!--
-**46:14 to 47:31** · 146 words · 10 s activity
+**45:54 to 47:11** · 146 words · 10 s activity
 
 One last thought, before I hand over. Remember that a picture is just a long vector. Look at this cat. You see a cat at once. The computer gets a grid of brightness values.
 

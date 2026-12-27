@@ -147,3 +147,35 @@
 .roomy > p, .roomy > div > p { font-size:17.5px; }
 .below:not(.big-curve) img { height:122px; }
 .below .katex-display { margin:0; }
+
+/* Tidier wrapping: no lonely last words, and even lines inside narrow cards. */
+.slidev-layout p, .slidev-layout li { text-wrap:pretty; }
+.slidev-layout .card p { text-wrap:balance; }
+.below:not(.big-curve) img { height:116px; }
+
+/* Paragraph rhythm: a clear gap between separate ideas. */
+.slidev-layout p { margin:10px 0; }
+.slidev-layout .legend { margin:10px 0 12px; }
+.slidev-layout .try, .slidev-layout .example { margin:14px 0; }
+.slidev-layout .try p, .slidev-layout .example p { margin:4px 0; }
+.slidev-layout .card p { margin:4px 0; }
+.slidev-layout li + li { margin-top:4px; }
+.slidev-layout .legend li + li { margin-top:0; }
+.slidev-layout .takeaway p, .slidev-layout .five p, .slidev-layout .author p { margin:0; }
+.slidev-layout .five > p { margin:10px 0 0; }
+/* Dense slides keep the compact spacing so nothing reaches the footer. */
+.slidev-layout:has(.merge, .events, .ending, img[src*="/heads.svg"]) p { margin:4px 0; }
+.slidev-layout:has(.merge, .events, .ending, img[src*="/heads.svg"]) .legend { margin:4px 0; }
+.slidev-layout:has(.merge, .events, .ending, img[src*="/heads.svg"]) :is(.example, .try) { margin:6px 0; }
+.slidev-layout:has(img[src*="/heads.svg"]) .example { padding:4px 14px; }
+.slidev-layout:has(img[src*="/heads.svg"]) img[src*="/heads.svg"] { max-height:104px; }
+.slidev-layout:has(.ending) .author.ending { margin-top:8px; }
+.below.big-curve img { height:186px; }
+
+/* Reveal in place: both states share one layout, so nothing moves on click. */
+.reveal.ask th:nth-child(n+4), .reveal.ask td:nth-child(n+4) { visibility:hidden; }
+.swap { display:grid; }
+.swap > * { grid-area:1 / 1; }
+
+/* Optional live demo link in the slide footer. */
+.takeaway a.play { border:1px solid var(--blue); border-radius:999px; padding:0 11px; font-size:13px; font-weight:600; color:var(--blue); white-space:nowrap; }

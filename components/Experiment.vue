@@ -337,7 +337,7 @@ onBeforeUnmount(()=>{if(board)JXG.JSXGraph.freeBoard(board)})
         <circle v-if="run.tosses" :cx="cx(run.tosses)" :cy="cy(100*run.heads/run.tosses)" r="4" class="dot-now" />
       </svg>
       <div class="controls"><button @click="toss(1)">Flip 1</button><button @click="toss(10)">Flip 10</button><button @click="toss(1000)">Flip 1000</button><button @click="newRun()">New run</button><button @click="clearRuns()">↺ Reset</button></div>
-      <p class="hint"><b class="g">Dashed</b>: true chance, 50%. <b class="b">Line</b>: share of heads so far. Shaded: where about 95% of runs stay.</p>
+      <p class="hint"><b class="g">Dashed</b>: true chance, 50%. <b class="b">Line</b>: share of heads so far. <br>Shaded: where about 95% of runs stay.</p>
     </template>
     <template v-if="kind==='bayes'">
       <label><span class="name">Cancel rate<small>how often rides get cancelled</small></span><input v-model.number="p" type="range" min="0.1" max="50" step=".1"> {{p.toFixed(1)}}%</label>
@@ -360,7 +360,7 @@ onBeforeUnmount(()=>{if(board)JXG.JSXGraph.freeBoard(board)})
       <div class="controls"><button @click="optSteps=Math.min(optSteps+1,100)">1 step</button><button @click="optSteps=Math.min(optSteps+10,100)">10 steps</button><button @click="optSteps=0">Reset</button></div>
       <p class="metric">After {{optSteps}} steps, loss:</p>
       <p class="say"><b class="o">Gradient descent {{lossNow('gd')}}</b> · <b class="b">Momentum {{lossNow('momentum')}}</b> · <b class="g">Adam {{lossNow('adam')}}</b></p>
-      <p class="hint">Rings: equal loss. Black dot: the minimum. Toy valley; the ranking can differ on other problems.</p>
+      <p class="hint">Rings: equal loss. Black dot: the minimum.<br>Toy valley; the ranking can differ on other problems.</p>
     </template>
     <template v-if="kind==='regression'">
       <label>w: weight <input v-model.number="slope" type="range" min="0" max="40" step=".1"> {{slope.toFixed(1)}}</label>
@@ -405,7 +405,7 @@ onBeforeUnmount(()=>{if(board)JXG.JSXGraph.freeBoard(board)})
       <label>Line angle <input v-model.number="angle" type="range" min="0" max="360" step="5"> {{angle}}°</label>
       <label>Line offset <input v-model.number="offset" type="range" min="-2" max="2" step=".05"> {{offset.toFixed(2)}}</label>
       <p class="metric">{{score}} of 4 points correct</p>
-      <p class="hint">Shaded side: model says “blue”. Goal: both <b class="b">blue</b> dots shaded, both <b class="o">orange</b> dots not.</p>
+      <p class="hint">Shaded side: model says “blue”.<br>Goal: both <b class="b">blue</b> dots shaded, both <b class="o">orange</b> dots not.</p>
     </template>
     <template v-if="kind==='mlp'">
       <div class="controls"><button @click="hidden=false" :aria-pressed="!hidden">1. Original inputs</button><button @click="hidden=true" :aria-pressed="hidden">2. After hidden layer</button></div>
