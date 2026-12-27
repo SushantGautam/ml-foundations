@@ -19,22 +19,27 @@ Build with `npm run build`. The output is in `dist/`.
 
 ## Teach in 60 minutes
 
+The full script runs about 48 minutes at 130 words a minute (about 51 at a slow 115), leaving time for questions.
+
 | Time | Act |
 | --- | --- |
-| 0–5 min | Opening challenge: price a flat |
-| 5–15 min | Represent: vectors, dot products, matrices |
-| 15–29 min | Uncertainty: noise, expectation, Bayes, likelihood to loss |
-| 29–44 min | Learn: objective, regression, gradients, SGD |
-| 44–49 min | Generalize: overfitting, data splits |
-| 49–57 min | Go nonlinear: logistic regression, XOR, MLP |
-| 57–60 min | Recap and exit ticket |
+| 0–3.5 min | Opening challenge: guess a ride fare |
+| 3.5–11.5 min | Represent: the plan, vectors, images, dot products, matrices |
+| 11.5–22 min | Uncertainty: noise, Gaussian, expectation, Bayes, task types, regression loss |
+| 22–37 min | Learn: training, gradients, SGD, optimisers, logistic regression, likelihood, softmax |
+| 37–39.5 min | Generalize: overfitting, data splits, regularisation |
+| 39.5–45 min | Go nonlinear: XOR, MLP and deep networks, backpropagation |
+| 45–47.5 min | Recap, further reading, bridge to computer vision |
 
-Use Slidev's presenter view for timed speaker notes. The last slide is optional reading. All data are synthetic. Each experiment runs in the browser without a backend, account or API.
+If running late, shorten in this order: the likelihood table, dragging the XOR line, the Playground demo.
+
+Use Slidev's presenter view for timed speaker notes. The "Go further" slide is optional reading. All data are synthetic. Each experiment runs in the browser without a backend, account or API.
 
 ## Design
 
 - `slides.md`: lecture, equations, questions and notes.
-- `components/Experiment.vue`: twelve interactive experiments powered by Vue and JSXGraph.
+- `components/Experiment.vue`: thirteen interactive experiments powered by Vue and JSXGraph.
+- `components/XorNet.vue`: clickable network for XOR.
 - `components/Step.vue`: progress bar across the five acts.
 - `styles/index.css`: shared slide design.
 - `package.json`: minimal dependencies.
