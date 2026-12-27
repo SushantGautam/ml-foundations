@@ -1,6 +1,18 @@
 ---
 theme: default
 title: From Math to Machine Learning
+titleTemplate: '%s'
+author: Sushant Gautam
+keywords: machine learning, neural networks, gradient descent, loss function, Bayes theorem, overfitting, lecture, ANAIS 2026
+seoMeta:
+  ogTitle: "From Math to Machine Learning | ANAIS 2026 lecture by Sushant Gautam"
+  ogDescription: "Interactive machine learning foundations lecture by Sushant Gautam (ANAIS 2026): data as vectors, probability and Bayes, gradient descent, loss functions, overfitting and neural networks."
+  ogImage: https://ml-foundations.sushant.no/og-image.png
+  ogUrl: https://ml-foundations.sushant.no/
+  twitterCard: summary_large_image
+  twitterTitle: "From Math to Machine Learning | ANAIS 2026 lecture by Sushant Gautam"
+  twitterDescription: "Interactive machine learning foundations lecture by Sushant Gautam (ANAIS 2026): data as vectors, probability and Bayes, gradient descent, loss functions, overfitting and neural networks."
+  twitterImage: https://ml-foundations.sushant.no/og-image.png
 favicon: /favicon.svg
 info: ANAIS 2026 · Interactive foundations
 colorSchema: light
