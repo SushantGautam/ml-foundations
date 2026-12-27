@@ -1,6 +1,6 @@
 <script setup>
 defineProps({ n: { type: Number, required: true } })
-const steps = ['Represent', 'Uncertainty', 'Learn', 'Generalize', 'Go nonlinear']
+const steps = ['Represent', 'Uncertainty', 'Learn', 'Generalise', 'Go nonlinear']
 </script>
 
 <template>

@@ -27,7 +27,7 @@ The full script runs about 48 minutes at 130 words a minute (about 51 at a slow 
 | 3.5–11.5 min | Represent: the plan, vectors, images, dot products, matrices |
 | 11.5–22 min | Uncertainty: noise, Gaussian, expectation, Bayes, task types, regression loss |
 | 22–37 min | Learn: training, gradients, SGD, optimisers, logistic regression, likelihood, softmax |
-| 37–39.5 min | Generalize: overfitting, data splits, regularisation |
+| 37–39.5 min | Generalise: overfitting, data splits, regularisation |
 | 39.5–45 min | Go nonlinear: XOR, MLP and deep networks, backpropagation |
 | 45–47.5 min | Recap, further reading, bridge to computer vision |
 

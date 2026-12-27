@@ -128,7 +128,7 @@ Motorbike rides in Kathmandu:
 <div class="try">
 
 **Predict:** what should a 7 km ride cost? <br>
-Think in your head, then compare with your neighbor.
+Think in your head, then compare with your neighbour.
 
 </div>
 
@@ -207,7 +207,7 @@ Fit a rule <i>f</i>
 </div>
 <div class="card">
 
-### 4 · Generalize
+### 4 · Generalise
 ${\color{#7c3aed}\frac1n\sum}$
 
 Average, to predict new rides
@@ -300,7 +300,7 @@ You cannot picture it. The computer does not need to.
 <v-click>
 
 ✅ distance, time, surge hour: **useful**<br>
-❌ driver's shirt colour: **noise**<br>
+❌ rider's shirt colour: **noise**<br>
 ⚠️ amount you finally paid: **leaks the answer**
 
 </v-click>
@@ -363,7 +363,7 @@ Real photos store brightness from 0 to 255, and colour photos have three such gr
 <div class="cols">
 <div>
 
-We give **each feature ($x_i$) its own weight($w_i$)**:
+We give **each feature ($x_i$) its own weight ($w_i$)**:
 
 $$
 \hat y=w_1x_1+w_2x_2+ ...+b=\mathbf{w}\cdot\mathbf{x}+b
@@ -384,9 +384,9 @@ $\mathbf{w}\cdot\mathbf{x}$ is the **dot product**: multiply matching entries, a
 <br>
 <div class="example">
 
-**Example:** we use two features; distance and time
+**Example:** we use two features, distance and time
 
-If $\mathbf{x}=(7,\,20)$, $\mathbf{w}=(25,\,0.5)$ & $b=40$
+If $\mathbf{x}=(7,\,20)$, $\mathbf{w}=(25,\,0.5)$ and $b=40$
 
 $\hat y=25{\times}7+0.5{\times}20+40$
 <br>= 
@@ -421,7 +421,7 @@ This multiply and add is a dot product, and a model built this way is a linear m
 
 <div class="terms"><span>dot product</span></div>
 
-<p class="big">More features? Same recipe: <b>multiply each pair, add them all, add the bias</b>.</p>
+<p class="big">Now all six features: <b>multiply each pair, add them all, add the bias</b>.</p>
 
 | Feature | $x_j$ (this ride) | $w_j$ (weight) | $w_j \times x_j$ |
 |---|---:|---:|---:|
@@ -476,7 +476,7 @@ More features? Nothing new. One vector of features, one of weights, in the same 
 
 <div class="merge">
 
-<p>Three passengers ask for a price at the same time. Same weights, only the ride (feature) changes.</p>
+<p>Three passengers ask for a price at the same time. Same weights, only the ride's features change.</p>
 
 $$
 \begin{aligned}
@@ -1392,7 +1392,7 @@ This is logistic regression. It is simple, widely used, and a very good first mo
 
 <div class="terms"><span>maximum likelihood</span><span>cross-entropy</span></div>
 
-A ride app guesses **will a rider accept your offer!** You offer **NPR 100**: declined. Then **NPR 200**: accepted. 
+A ride app guesses: **will a rider accept your offer?** You offer **NPR 100**: declined. Then **NPR 200**: accepted. 
 
 Each model **predicted** the chance of *accept*. 
 
@@ -1430,7 +1430,7 @@ $$
 </div>
 </div>
 
-<div class="takeaway"><span>Higher likelihood means <b>lower loss</b>.</span><em>Next: a confident mistake</em></div>
+<div class="takeaway"><span>Higher likelihood, <b>lower loss</b>. This −log loss is <b>cross-entropy</b>.</span><em>Next: a confident mistake</em></div>
 
 <!--
 **33:38 to 35:10** · 146 words · 25 s activity
@@ -1908,7 +1908,7 @@ $$
 | $\mathbf{x}_i$ | Data as vectors | Represent | feature, vector, matrix, dimension |
 | $\ell$ | Squared or absolute error, or −log probability | Uncertainty, Learn | expectation, variance, Gaussian, prior, likelihood, posterior, maximum likelihood, MSE, MAE, cross-entropy |
 | $\arg\min_\theta$ | Gradient descent | Learn | gradient, learning rate, SGD, mini-batch, epoch, momentum, Adam, backpropagation |
-| $\frac1n\sum$ | Stand-in for unseen data | Generalize | train, validation, test, underfitting, overfitting, generalisation, L1 and L2 regularisation |
+| $\frac1n\sum$ | Stand-in for unseen data | Generalise | train, validation, test, underfitting, overfitting, generalisation, L1 and L2 regularisation |
 | $f_\theta$ | Line, logistic model or MLP | Go nonlinear | weights, bias, linear and logistic regression, softmax, activation function, MLP, deep network |
 
 </div>
