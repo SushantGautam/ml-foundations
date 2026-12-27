@@ -18,7 +18,7 @@ info: ANAIS 2026 · Interactive foundations
 colorSchema: light
 transition: fade
 presenter: dev
-browserExporter: dev
+browserExporter: true
 clicks: 3
 mdc: true
 fonts:
@@ -1951,6 +1951,8 @@ class: roomy
 | ML fundamentals | [Google Machine Learning Crash Course](https://developers.google.com/machine-learning/crash-course) |
 | Visual intuition | [R2D3: A Visual Introduction to ML](https://r2d3.us/visual-intro-to-machine-learning-part-1/) |
 | The mathematics, in full | [Mathematics for Machine Learning](https://mml-book.github.io/) |
+
+<p><b>Keep a copy:</b> <a href="/export" target="_blank">print these slides or save as PDF</a></p>
 
 <!--
 Untimed reference slide. Also usable as pre-reading.
