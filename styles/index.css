@@ -129,3 +129,21 @@
 .five .katex-display { margin:8px 0 12px; font-size:1.2em; }
 .five .legend ul { display:grid; grid-template-columns:1fr 1fr; gap:6px 10px; }
 .five .legend li { font-size:16px; line-height:1.7; color:#111c44; padding:2px 10px; }
+
+/* Page balance: title stays at the top, the body is centred in the space above the footer. */
+.slidev-layout:not(.cover):not(.title-slide) { display:flex; flex-direction:column; padding-bottom:62px; }
+.slidev-layout:not(.cover):not(.title-slide) > * { flex-shrink:0; }
+.slidev-layout:not(.cover):not(.title-slide) > h1 + :not(.terms),
+.slidev-layout:not(.cover):not(.title-slide) > h1 + .terms + * { margin-top:auto; }
+.slidev-layout:not(.cover):not(.title-slide) > :has(+ .takeaway),
+.slidev-layout:not(.cover):not(.title-slide) > :last-child:not(.takeaway) { margin-bottom:auto; }
+.cols { align-items:center; }
+/* Slides without the progress bar: keep the term tags level with the title. */
+.slidev-layout > h1:first-child + .terms { top:40px; }
+/* Slides with spare room (class: roomy) get larger supporting text. */
+.roomy .legend ul { gap:6px 8px; margin:8px 0; }
+.roomy .legend li { font-size:15px; padding:2px 10px; }
+.roomy .example, .roomy .try { font-size:16px; padding:8px 14px; margin:10px 0; }
+.roomy > p, .roomy > div > p { font-size:17.5px; }
+.below:not(.big-curve) img { height:122px; }
+.below .katex-display { margin:0; }

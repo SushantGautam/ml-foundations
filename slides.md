@@ -697,6 +697,8 @@ This is why machine learning needs data. When we measure how wrong a model is, w
 -->
 
 ---
+class: roomy
+---
 
 <Step :n="2" />
 
@@ -757,6 +759,8 @@ Your question is the other way round. Given still, will they cancel? About eight
 -->
 
 ---
+class: roomy
+---
 
 <Step :n="2" />
 
@@ -803,6 +807,8 @@ Five percent are cancelled: five hundred. The other 9,500 riders come.
 Now who sits still? Eighty percent of five hundred is four hundred. Twenty percent of 9,500 is 1,900. So 2,300 riders sit still, and only four hundred cancel. About seventeen percent. Why so low? Because riders who come are far more common. So do not cancel yet.
 -->
 
+---
+class: roomy
 ---
 
 <Step :n="2" />
@@ -870,8 +876,8 @@ A model guesses. **What kind of answer** do we want? That decides the loss.
 </div>
 
 <div class="flex gap-4 justify-center my-2">
-<img src="/head-regression.svg?v=12" class="mx-auto" style="width:40%; margin:0" alt="Regression head: features, weighted sum, score z, straight line, fare estimate, squared error loss" />
-<img src="/head-binary-preview.svg?v=12" class="mx-auto" style="width:40%; margin:0" alt="Two-class head: features, weighted sum, score z, squashed to a number between 0 and 1, the probability of accept" />
+<img src="/head-regression.svg?v=12" class="mx-auto" style="width:37%; margin:0" alt="Regression head: features, weighted sum, score z, straight line, fare estimate, squared error loss" />
+<img src="/head-binary-preview.svg?v=12" class="mx-auto" style="width:37%; margin:0" alt="Two-class head: features, weighted sum, score z, squashed to a number between 0 and 1, the probability of accept" />
 </div>
 
 <p class="muted">Bayes' rule is not a third task: it tells how a clue changes a probability.</p>
@@ -961,6 +967,8 @@ We start with the fare. The real fare was 140 rupees. Model A guessed 130, so it
 Why not just drop the sign? That is MAE, the V shape. It is a fair loss, and one wild fare pulls it much less. But its slope stays the same size right up to the bottom, so training settles less smoothly. MSE is the usual first choice.
 -->
 
+---
+class: roomy
 ---
 
 <Step :n="3" />
@@ -1084,6 +1092,8 @@ Remember theta at the start, 25 and 50? The computer's best answer is very close
 -->
 
 ---
+class: roomy
+---
 
 <Step :n="3" />
 
@@ -1196,6 +1206,8 @@ The step size, also called the learning rate, is something we choose. Predict wh
 Too small, and we crawl. Just right, and we arrive quickly. A bit large, and we bounce from side to side. Too large, and we fly away: the loss grows with every step. When your own training produces very large numbers, check the learning rate first.
 -->
 
+---
+class: roomy
 ---
 
 <Step :n="3" />
@@ -1810,6 +1822,8 @@ For our fare, a hidden layer builds new features, such as rush hour in the rain.
 -->
 
 ---
+class: roomy
+---
 
 <Step :n="5" />
 
@@ -1874,6 +1888,8 @@ One small step drops the loss from sixteen to about 2.4.
 -->
 
 ---
+class: roomy
+---
 
 # The whole hour in one line
 
@@ -1917,7 +1933,7 @@ The last column is your vocabulary for the week. An hour ago some of these words
 
 <div class="terms"><span>CNN</span><span>weight sharing</span></div>
 
-<img src="/pixels.svg" class="mx-auto" style="width:86%" alt="A small pixel drawing of a cat, a patch of it as numbers, and the same cat shifted to the right" />
+<img src="/pixels.svg" class="mx-auto" style="width:80%" alt="A small pixel drawing of a cat, a patch of it as numbers, and the same cat shifted to the right" />
 
 <div class="cards slim">
 <div class="card">
@@ -1959,6 +1975,8 @@ A modest colour photo has about 150 thousand of them, as we saw. Connect them al
 So can a network reuse the same weights everywhere in the image? That idea is called weight sharing, and it gives us convolutional neural networks. I will not answer that. Anirban Ray, from IIT Delhi, will, after the tea break. Thank you, see you again on January 4 in the afternoon sessions, and enjoy your tea.
 -->
 
+---
+class: roomy
 ---
 
 # Go further
