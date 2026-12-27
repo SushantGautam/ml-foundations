@@ -7,9 +7,12 @@
     "build": "slidev build --base / --without-notes"
   },
   "dependencies": {
-    "@slidev/cli": "52.11.0",
+    "@slidev/cli": "^53.5.2",
     "@slidev/theme-default": "0.25.0",
     "jsxgraph": "1.12.2",
     "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "@slidev/addon-comark": "^53.5.2"
   }
 }
