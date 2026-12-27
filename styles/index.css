@@ -179,3 +179,7 @@
 
 /* Optional live demo link in the slide footer. */
 .takeaway a.play { border:1px solid var(--blue); border-radius:999px; padding:0 11px; font-size:13px; font-weight:600; color:var(--blue); white-space:nowrap; }
+
+/* LinkedIn mark beside the speaker's name. */
+.author a.li { display:inline-block; vertical-align:-3px; border:0; }
+.author a.li svg { width:18px; height:18px; display:block; }

@@ -24,7 +24,7 @@ fonts:
 
 <div class="author mt-8">
 <img src="/sushant.webp" alt="Sushant Gautam" />
-<div><b>Sushant Gautam</b><br/><a href="mailto:sushant@simula.no">sushant@simula.no</a> · <a href="https://sushant.no">sushant.no</a></div>
+<div><b>Sushant Gautam</b> <a class="li" href="https://www.linkedin.com/in/esushant" target="_blank" aria-label="Sushant Gautam on LinkedIn" title="Connect on LinkedIn"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="4" fill="#0a66c2"/><path fill="#fff" d="M5 9.5h3V19H5zM6.5 5a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5zM10.3 9.5h2.9v1.3c.5-.9 1.6-1.6 3-1.6 2.4 0 3.1 1.5 3.1 4V19h-3v-5.2c0-1.3-.3-2.2-1.5-2.2-1.4 0-1.6 1-1.6 2.3V19h-2.9z"/></svg></a><br/><a href="mailto:sushant@simula.no">sushant@simula.no</a> · <a href="https://sushant.no">sushant.no</a></div>
 </div>
 
 </div>
@@ -1908,7 +1908,7 @@ Move the cat: **new inputs**.
 
 <div class="author center ending">
 <img src="/sushant.webp" alt="Sushant Gautam" />
-<div><b>Questions? Sushant Gautam</b><br/><a href="mailto:sushant@simula.no">sushant@simula.no</a> · <a href="https://sushant.no">sushant.no</a> · slides: <a href="https://ml-foundations.sushant.no/">ml-foundations.sushant.no</a><br/><b style="color:#2563eb">See you again on January 4, in the afternoon sessions!</b></div>
+<div><b>Questions? Sushant Gautam</b> <a class="li" href="https://www.linkedin.com/in/esushant" target="_blank" aria-label="Sushant Gautam on LinkedIn" title="Connect on LinkedIn"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="4" fill="#0a66c2"/><path fill="#fff" d="M5 9.5h3V19H5zM6.5 5a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5zM10.3 9.5h2.9v1.3c.5-.9 1.6-1.6 3-1.6 2.4 0 3.1 1.5 3.1 4V19h-3v-5.2c0-1.3-.3-2.2-1.5-2.2-1.4 0-1.6 1-1.6 2.3V19h-2.9z"/></svg></a><br/><a href="mailto:sushant@simula.no">sushant@simula.no</a> · <a href="https://sushant.no">sushant.no</a> · slides: <a href="https://ml-foundations.sushant.no/">ml-foundations.sushant.no</a><br/><b style="color:#2563eb">See you again on January 4, in the afternoon sessions!</b></div>
 </div>
 
 <div class="takeaway"><span>After the tea break: <b>Anirban Ray</b>, from MLPs to convolutional networks.</span></div>
