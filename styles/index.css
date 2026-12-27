@@ -187,3 +187,8 @@
 /* Affiliation logo under the speaker block. */
 .title-slide a.org { display:inline-block; margin-top:16px; border:0; }
 .title-slide a.org img { width:190px; height:auto; display:block; }
+
+/* Event logo and venue on the cover. */
+.title-slide a.event { display:inline-block; border:0; }
+.title-slide a.event img { width:220px; height:auto; display:block; }
+.title-slide .venue { font-size:13px; margin:8px 0 6px; white-space:nowrap; }

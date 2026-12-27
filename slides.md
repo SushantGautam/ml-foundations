@@ -28,7 +28,8 @@ fonts:
 <div class="title-slide h-full flex items-center justify-between gap-10">
 <div>
 
-<div class="muted"><a href="https://www.anais.naamii.org.np/">ANAIS 2026</a></div>
+<a class="event" href="https://www.anais.naamii.org.np/" target="_blank"><img src="/anais.png" alt="ANAIS 2026: 7th Annual Nepal AI School" /></a>
+<div class="muted venue">28 December 2026 · Kathmandu World School (KWS), Suryabinayak, Bhaktapur, Nepal</div>
 
 # From Math to <br/>Machine Learning
 
