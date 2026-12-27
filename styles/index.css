@@ -191,4 +191,6 @@
 /* Event logo and venue on the cover. */
 .title-slide a.event { display:inline-block; border:0; }
 .title-slide a.event img { width:220px; height:auto; display:block; }
-.title-slide .venue { font-size:13px; margin:8px 0 6px; white-space:nowrap; }
+.venue { position:absolute; bottom:24px; right:40px; font-size:13px; line-height:1.55; text-align:right; }
+.place { position:absolute; top:28px; right:40px; font-size:13px; line-height:1.55; text-align:right; }
+.title-slide a.event { margin-bottom:10px; }

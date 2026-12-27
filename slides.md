@@ -29,7 +29,6 @@ fonts:
 <div>
 
 <a class="event" href="https://www.anais.naamii.org.np/" target="_blank"><img src="/anais.png" alt="ANAIS 2026: 7th Annual Nepal AI School" /></a>
-<div class="muted venue">28 December 2026 · Kathmandu World School (KWS), Suryabinayak, Bhaktapur, Nepal</div>
 
 # From Math to <br/>Machine Learning
 
@@ -42,6 +41,8 @@ fonts:
 <a class="org" href="https://www.simulamet.no/research/research-departments/ai-safety" target="_blank"><img src="/simulamet.png" alt="SimulaMet" /></a>
 
 </div>
+<div v-if="$clicks === 0" class="muted place">Kathmandu World School (KWS)<br>Suryabinayak, Bhaktapur, Nepal</div>
+<div v-if="$clicks === 0" class="muted venue">28 December 2026</div>
 <img v-if="$clicks > 0" src="/qr.svg" class="cover-qr-mini" alt="QR code for the lecture" />
 <div v-if="$clicks === 1" class="cover-code">
 <p><b>1 · Use a library</b></p>
